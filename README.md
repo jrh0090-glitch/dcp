@@ -4,8 +4,10 @@ Bilingual (English/Spanish), scaffolded ELA units for Huntsville City Schools, g
 
 ## What's here
 
-- `index.html`: the library home page.
-- `units/<unit-name>/index.html`: one page per unit, with tabs for Overview, How DCP Units Work, Teacher Guide, Lesson Plans, Packet A, and Packet B.
+- `index.html`: the library home page (search, filters, shelves by type).
+- `catalog.js`: the list of units shown on the home page. Add a unit here to make it appear.
+- `how.html`: How DCP Units Work, the site-wide explanation of the model.
+- `units/<unit-name>/index.html`: one page per unit, with tabs for Overview, Teacher Guide, Lesson Plans, Packet A, Packet B, and Families.
 - `units/<unit-name>/lib/exceljs.min.js`: ExcelJS 4.4.0, used by the "Build my week" lesson plan tool.
 
 ## Units
