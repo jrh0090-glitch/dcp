@@ -86,7 +86,7 @@ app.innerHTML = `
   <div class="brand">
     <a class="home" href="${ROOT}" aria-label="Home: Huntsville City Schools District Curriculum"><img class="logo" src="${ROOT}assets/hcs.png" alt="Huntsville City Schools"><span class="esol"><img src="${ROOT}assets/esol.png" alt="ESOL Program"></span></a>
     <div class="ttl"><h1>“${esc(U.title)}”</h1></div>
-    <nav class="unav" aria-label="Site"><a href="${ROOT}how.html">How these units work</a><a href="${ROOT}standards.html">Standards tracker</a><a href="${req}" target="_blank" rel="noopener">Request a unit</a></nav>
+    <nav class="unav" aria-label="Site"><a href="${ROOT}how.html">How these units work</a><a href="${ROOT}standards.html">Standards tracker</a><a href="${ROOT}about.html">About</a><a href="${req}" target="_blank" rel="noopener">Request a unit</a></nav>
   </div>
   <nav class="tabs" role="tablist" aria-label="Unit sections">${TABS.map(t=>`<button role="tab" id="tab-${t[0]}" aria-controls="${t[0]}" data-v="${t[0]}" tabindex="-1">${t[1]}</button>`).join('')}</nav>
 </header>
