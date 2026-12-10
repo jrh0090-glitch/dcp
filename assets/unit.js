@@ -9,6 +9,7 @@
 const U = window.UNIT;
 const ROOT = new URL("../", document.currentScript.src).href;       // site root (one level above /assets/)
 const REPO = "https://github.com/jrh0090-glitch/dcp";
+const TIME_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdDJ5dMy_Xv89FXZo5zcgd28niLbZhix-rAxfXIbfzTPWCxHA/viewform"; // weekly time-saved check-in (Google Form)
 
 /* ---------- text helpers ---------- */
 const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -97,7 +98,8 @@ app.innerHTML = `
     <button type="button" aria-pressed="false" data-l="other">Other home languages</button>
   </span>
   <span class="msg" id="msg" role="status"></span>
-  <a class="btn" id="errBtn" style="margin-left:auto;text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${REPO}/issues/new">Report an error</a>
+  <a class="btn" id="timeBtn" style="margin-left:auto;text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${TIME_FORM}">Time saved this week? (30 sec)</a>
+  <a class="btn" id="errBtn" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${REPO}/issues/new">Report an error</a>
   <div class="pchoice" id="pChoice" hidden role="group" aria-label="Print for"><span>Print for:</span><button class="btn primary" type="button" data-pl="es">Spanish speakers</button><button class="btn primary" type="button" data-pl="other">Other home languages</button><button class="btn" type="button" data-pl="cancel">Cancel</button></div>
 </div>
 <section class="view" id="overview" role="tabpanel" aria-labelledby="tab-overview">${tpl("t-overview")||""}</section>
@@ -114,6 +116,7 @@ ${NAMES.plans?`<section class="view" id="plans" role="tabpanel" aria-labelledby=
   </div>
   <div class="wk days" id="wkDays"></div>
   <p><button class="btn primary" id="wkBtn" type="button">Download my week (.xlsx)</button> <span class="msg" id="wkMsg" role="status"></span></p>
+  <p class="msg" style="color:var(--muted)">Used a unit this week? <a href="${TIME_FORM}" target="_blank" rel="noopener">Tell us about how much time it saved</a>. It takes 30 seconds, and no names are collected.</p>
 </div>
 <details class="more">
   <summary>Copy one field at a time</summary>
