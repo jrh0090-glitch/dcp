@@ -1,4 +1,4 @@
-# DCP
+# Huntsville City Schools District Curriculum (DCP)
 
 Bilingual (English/Spanish), scaffolded ELA units for Huntsville City Schools, grades 9 to 12. This repository holds the prototype website.
 
