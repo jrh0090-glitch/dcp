@@ -21,8 +21,11 @@ body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Source San
 h1,h2,h3,h4{font-family:"Roboto Slab",Georgia,serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
 .es{display:block;color:#3d4a56;font-style:italic}
 body.other .es,body.other .esi{display:none}
+body.other .k,body.other .only-es{display:none!important}
+.only-other{display:none}
+body.other .only-other{display:block}
 .esi{font-style:italic;color:#3d4a56;font-weight:inherit}
-.pk .part .esi,.pk .part .es{color:#fff;opacity:.9}
+.pk .part .esi,.pk .part .es,.pk .run .esi{color:#fff;opacity:.9}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -463,14 +466,14 @@ const WRITE = {
 const bi = (p) => `<span class="en">${p[0]}</span><span class="es">${p[1]}</span>`;
 const il = (p) => `${p[0]}<span class="esi"> · ${p[1]}</span>`;
 const lines = (n) => Array.from({length:n},()=>'<div class="lines"></div>').join('');
-const run = (v) => `<div class="run"><b>${v==="A"?"Packet A · Paquete A":"Packet B · Paquete B"}</b><span>“The Tell-Tale Heart” · «El corazón delator»</span><span class="mark" aria-hidden="true">${v==="A"?"●":"■"}</span></div>`;
+const run = (v) => `<div class="run"><b>${v==="A"?"Packet A":"Packet B"}<span class="esi"> · ${v==="A"?"Paquete A":"Paquete B"}</span></b><span>“The Tell-Tale Heart”<span class="esi"> · «El corazón delator»</span></span><span class="mark" aria-hidden="true">${v==="A"?"●":"■"}</span></div>`;
 const meter = () => `<div class="meter"><span>${il(["How much do you trust him now?","¿Cuánto confías en él ahora?"])}</span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div><p style="font-size:13px;margin:0">${il(["1 = not at all · 5 = completely","1 = nada · 5 = totalmente"])}</p><p>${il(["because","porque"])}</p>${lines(2)}`;
 function vtable(ids, v, hideK){
   const col = v==="A" ? ["Simple meaning","Significado sencillo"] : ["In the story","En el cuento"];
   return `<table class="stack"><thead><tr><th>English</th><th><span class="es" style="font-style:normal;color:inherit">Spanish · Español</span><span class="blank" style="border:0">My language: ________</span></th><th class="k">✓ ⚠ ○</th><th>${il(col)}</th></tr></thead><tbody>`+
    ids.map(id=>{const w=V[id];return `<tr><td><b>${w.en}</b></td><td><span class="es" style="font-style:normal;color:inherit">${w.es}</span><span class="blank"></span></td><td class="k ${w.k==="✓"?"k1":w.k==="⚠"?"k2":"k3"}">${hideK?"":w.k}</td><td>${bi(w[v==="A"?"a":"b"])}</td></tr>`}).join('')+`</tbody></table>`;
 }
-const keyLine = `<p style="font-size:14px">${bi(["✓ cognate (looks alike, same meaning) · ⚠ false friend (looks alike, different meaning) · ○ not a cognate","✓ cognado (se parece, mismo significado) · ⚠ falso amigo (se parece, otro significado) · ○ no es cognado"])}</p>`;
+const keyLine = `<p class="only-es" style="font-size:14px">${bi(["✓ cognate (looks alike, same meaning) · ⚠ false friend (looks alike, different meaning) · ○ not a cognate","✓ cognado (se parece, mismo significado) · ⚠ falso amigo (se parece, otro significado) · ○ no es cognado"])}</p>`;
 
 function packet(v){
  const s=[];
@@ -484,7 +487,8 @@ function packet(v){
   <p><b>1.</b> ${bi(v==="A"?["The story starts with the narrator talking to “you.” He says he is very nervous, but he asks: why will you say I am mad? Why would someone say “I am not mad” first, before telling the story?","El cuento empieza con el narrador hablándote a “ti”. Dice que está muy nervioso, pero pregunta: ¿por qué dirás que estoy loco? ¿Por qué alguien diría “no estoy loco” primero, antes de contar la historia?"]:["The story opens with the narrator speaking directly to “you.” He admits he is “very, very dreadfully nervous,” but asks why you will say he is mad. Why would a narrator defend his sanity before telling his story? What does that suggest about the story he is about to tell?","El cuento empieza con el narrador hablándote directamente. Admite que está “muy, muy terriblemente nervioso”, pero pregunta por qué dirás que está loco. ¿Por qué un narrador defendería su cordura antes de contar su historia? ¿Qué sugiere eso sobre la historia que va a contar?"])}</p>${lines(4)}
   </div>`);
  s.push(`<div class="sheet pk ${v}">${run(v)}<span class="part">${il(["Part 1 · Before reading","Parte 1 · Antes de leer"])}</span>
-  <p><b>2.</b> ${bi(["Key words. Look at each pair. Is it a cognate, a false friend, or neither? Write ✓, ⚠, or ○ in the middle column.","Palabras clave. Mira cada par. ¿Es un cognado, un falso amigo o ninguno? Escribe ✓, ⚠ u ○ en la columna del medio."])}</p>
+  <p class="only-es"><b>2.</b> ${bi(["Key words. Look at each pair. Is it a cognate, a false friend, or neither? Write ✓, ⚠, or ○ in the middle column.","Palabras clave. Mira cada par. ¿Es un cognado, un falso amigo o ninguno? Escribe ✓, ⚠ u ○ en la columna del medio."])}</p>
+  <p class="only-other"><b>2.</b> Key words. In the “My language” column, write each word in your language. Use a translator and the round-trip check.</p>
   ${keyLine}${vtable(PREVIEW,v,true)}</div>`);
  // Part 2 stops, one per sheet
  STOPS.forEach((st,i)=>s.push(`<div class="sheet pk ${v}">${run(v)}<span class="part">${il(["Part 2 · Reading companion","Parte 2 · Guía de lectura"])}</span>
