@@ -1,0 +1,1088 @@
+{
+ "grade": "9",
+ "sources": {
+  "al": {
+   "title": "2021 Alabama Course of Study: English Language Arts",
+   "part": "Recurring Standards for Grades 9-12; Grade 9 Content Standards (pp. 110-115)",
+   "note": "Each content standard completes the stem “Students will…”. When “including” appears, read it as “including but not limited to.” Examples are options, not requirements."
+  },
+  "wida": {
+   "title": "WIDA English Language Development Standards Framework, 2020 Edition",
+   "part": "Grades 9-12: ELD Standard 1 (Language for Social and Instructional Purposes, listed for grades 4-12) and ELD Standard 2 (Language for Language Arts)",
+   "note": "Language Expectations; stem “Multilingual learners will…”."
+  },
+  "act": {
+   "title": "ACT College and Career Readiness Standards: Reading",
+   "part": "All strands and score ranges (© 2017 ACT, Inc., MS2490)",
+   "note": "ACT standards are organized by score range, not grade. The ACT College Readiness Benchmark for Reading is 22."
+  }
+ },
+ "al": {
+  "recurring": [
+   {
+    "code": "R1",
+    "area": "Reception",
+    "text": "Read a variety of print and nonprint documents to acquire new information and respond to the needs and demands of society and the workplace.",
+    "examples": "emails, directions, diagrams, charts, other common workplace documents"
+   },
+   {
+    "code": "R2",
+    "area": "Reception",
+    "text": "Read and comprehend a variety of literary texts to develop a literal and figurative understanding as appropriate to the type of text, purpose, and situation.",
+    "examples": "short and long prose texts, poetry, dramas"
+   },
+   {
+    "code": "R3",
+    "area": "Reception",
+    "text": "Utilize active listening skills in formal and informal conversations, following predetermined norms."
+   },
+   {
+    "code": "R4",
+    "area": "Expression",
+    "text": "Use digital and electronic tools appropriately, safely, and ethically."
+   },
+   {
+    "code": "R5",
+    "area": "Expression",
+    "text": "Utilize a writing process which includes planning, revising, editing/peer-editing, and rewriting to create a focused, organized, and coherent piece of writing for a specific purpose and audience."
+   },
+   {
+    "code": "R6",
+    "area": "Expression",
+    "text": "Employ conventions of grammar, mechanics, and usage in order to communicate effectively with a target audience.",
+    "examples": "punctuation, capitalization, spelling, effective sentence structure, appropriate formality of language"
+   },
+   {
+    "code": "R7",
+    "area": "Expression",
+    "text": "Use context clues to determine meanings of unfamiliar spoken or written words."
+   }
+  ],
+  "grade": [
+   {
+    "code": "1",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Read, analyze, and evaluate complex literary and informational texts written from various cultural perspectives, with an emphasis on works originating outside the United States and the British Isles through 1599."
+   },
+   {
+    "code": "2",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Analyze information from graphic texts to draw conclusions, defend claims, and make decisions.",
+    "examples": "tables, graphs, charts, digital dashboards, flow charts, timelines, forms, maps, blueprints"
+   },
+   {
+    "code": "3",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Analyze how an author’s cultural perspective influences style, language, and themes."
+   },
+   {
+    "code": "4",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Analyze how authors use characterization, connotation, denotation, figurative language, literary elements, and point of view to create and convey meaning in a variety of texts."
+   },
+   {
+    "code": "5",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Analyze the impact of context and organizational structures on theme, tone, and the meaning of the work as a whole."
+   },
+   {
+    "code": "6",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Compare and/or contrast the perspectives in a variety of fiction, nonfiction, informational, digital, and multimodal texts produced from diverse historical, cultural, and global points of view, not limited to the grade-level literary focus."
+   },
+   {
+    "code": "7",
+    "literacy": "Critical Literacy",
+    "strand": "Reading",
+    "text": "Read, analyze, and evaluate texts from science, social studies, and other academic disciplines to determine how those disciplines treat domain-specific vocabulary and content organization."
+   },
+   {
+    "code": "8",
+    "literacy": "Critical Literacy",
+    "strand": "Listening",
+    "text": "Through active listening, evaluate tone, organization, content, and non-verbal cues to determine the purpose and credibility of a speaker."
+   },
+   {
+    "code": "9",
+    "literacy": "Critical Literacy",
+    "strand": "Writing",
+    "text": "Compose both short and extended narrative, informative/explanatory, and argumentative writings that are clear and coherent, use an appropriate command of language, and demonstrate development, organization, style, and tone that are relevant to task, purpose, and audience.",
+    "examples": "paragraphs, constructed responses, essays"
+   },
+   {
+    "code": "9a",
+    "literacy": "Critical Literacy",
+    "strand": "Writing",
+    "text": "Write a memoir, narrative essay, or personal or fictional narrative to convey a series of events, establishing a clear purpose and using narrative techniques.",
+    "examples": "dialogue, pacing, description, reflection"
+   },
+   {
+    "code": "9b",
+    "literacy": "Critical Literacy",
+    "strand": "Writing",
+    "text": "Write explanations and expositions that incorporate evidence, using transitions and techniques that objectively introduce and develop topics.",
+    "examples": "relevant and sufficient facts, extended definitions, concrete details, quotations"
+   },
+   {
+    "code": "9c",
+    "literacy": "Critical Literacy",
+    "strand": "Writing",
+    "text": "Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning, relevant and sufficient evidence, transitions, and a concluding statement or section that follows from the information presented."
+   },
+   {
+    "code": "10",
+    "literacy": "Critical Literacy",
+    "strand": "Speaking",
+    "text": "Present research findings to a peer audience, either formally or informally, conveying credible, accurate information from multiple sources, including diverse media."
+   },
+   {
+    "code": "11",
+    "literacy": "Critical Literacy",
+    "strand": "Speaking",
+    "text": "Participate in collaborative discussions involving multiple perspectives, responding and contributing with relevant evidence and commentary."
+   },
+   {
+    "code": "12",
+    "literacy": "Digital Literacy",
+    "strand": "Reading",
+    "text": "Interpret digital texts to determine their subject, occasion, audience, purpose, tone, and credibility."
+   },
+   {
+    "code": "13",
+    "literacy": "Digital Literacy",
+    "strand": "Listening",
+    "text": "Interpret a digital audio source to determine its subject, occasion, audience, purpose, tone, and credibility."
+   },
+   {
+    "code": "14",
+    "literacy": "Digital Literacy",
+    "strand": "Writing",
+    "text": "Create and edit digital texts that are suitable in purpose and tone for their intended audience and occasion."
+   },
+   {
+    "code": "15",
+    "literacy": "Digital Literacy",
+    "strand": "Speaking",
+    "text": "Create and deliver a collaborative presentation that is suitable in purpose and tone for its intended audience and occasion.",
+    "examples": "speaking to defend or explain a digital poster, multimedia presentation, or video in an area of interest related to college or career choices"
+   },
+   {
+    "code": "16",
+    "literacy": "Language Literacy",
+    "strand": "Reading",
+    "text": "Interpret how an author’s grammar and rhetorical style contribute to the meaning in both fiction, including poetry and prose, and nonfiction, including historical, business, informational, and workplace documents."
+   },
+   {
+    "code": "17",
+    "literacy": "Language Literacy",
+    "strand": "Listening",
+    "text": "Classify formality of language in order to comprehend, interpret, and respond appropriately."
+   },
+   {
+    "code": "18",
+    "literacy": "Language Literacy",
+    "strand": "Listening",
+    "text": "Analyze a speaker’s rhetorical, aesthetic, and organizational choices in order to determine point of view and purpose."
+   },
+   {
+    "code": "19",
+    "literacy": "Language Literacy",
+    "strand": "Writing",
+    "text": "Apply conventions of language to communicate effectively with a target audience, including punctuation; capitalization; spelling; verb, pronoun, and modifier usage; and effective sentence structure."
+   },
+   {
+    "code": "19a",
+    "literacy": "Language Literacy",
+    "strand": "Writing",
+    "text": "Exhibit stylistic consistency in writing."
+   },
+   {
+    "code": "20",
+    "literacy": "Language Literacy",
+    "strand": "Speaking",
+    "text": "Adapt speech to purpose and audience in a variety of contexts and tasks, demonstrating command of formal English conventions as indicated or appropriate."
+   },
+   {
+    "code": "21",
+    "literacy": "Research Literacy",
+    "strand": "Reading",
+    "text": "Locate and determine the usefulness of relevant and credible information to answer a question, solve a problem, or defend a position."
+   },
+   {
+    "code": "22",
+    "literacy": "Research Literacy",
+    "strand": "Reading",
+    "text": "Use a variety of search tools and research strategies.",
+    "examples": "library databases, search engines; keyword search, boolean search"
+   },
+   {
+    "code": "23",
+    "literacy": "Research Literacy",
+    "strand": "Listening",
+    "text": "Use audio sources to obtain useful and credible information to answer a question, solve a problem, or defend a position."
+   },
+   {
+    "code": "24",
+    "literacy": "Research Literacy",
+    "strand": "Writing",
+    "text": "Utilize responsible and ethical research practices to write clear, coherent products with a command of language suitable for a particular target audience and purpose."
+   },
+   {
+    "code": "25",
+    "literacy": "Research Literacy",
+    "strand": "Writing",
+    "text": "Integrate information from at least two sources into writing by quoting, paraphrasing, or summarizing and cite sources, following the rules of a particular style guide.",
+    "examples": "MLA, APA"
+   },
+   {
+    "code": "26",
+    "literacy": "Research Literacy",
+    "strand": "Writing",
+    "text": "Compose clear, coherent writing that incorporates information from at least one scholarly source and demonstrates a clear position on a topic, answers a research question, or presents a solution to a problem."
+   },
+   {
+    "code": "27",
+    "literacy": "Research Literacy",
+    "strand": "Speaking",
+    "text": "Utilize responsible and ethical research practices to present clear, coherent products with a command of language suitable for a particular target audience and purpose."
+   }
+  ]
+ },
+ "wida": {
+  "si": [
+   {
+    "code": "ELD-SI.4-12.Narrate",
+    "items": [
+     "Share ideas about one’s own and others’ lived experiences and previous learning",
+     "Connect stories with images and representations to add meaning",
+     "Identify and raise questions about what might be unexplained, missing, or left unsaid",
+     "Recount and restate ideas to sustain and move dialogue forward",
+     "Create closure, recap, and offer next steps"
+    ]
+   },
+   {
+    "code": "ELD-SI.4-12.Inform",
+    "items": [
+     "Define and classify facts and interpretations; determine what is known vs. unknown",
+     "Report on explicit and inferred characteristics, patterns, or behavior",
+     "Describe the parts and wholes of a system",
+     "Sort, clarify, and summarize relationships",
+     "Summarize most important aspects of information"
+    ]
+   },
+   {
+    "code": "ELD-SI.4-12.Explain",
+    "items": [
+     "Generate and convey initial thinking",
+     "Follow and describe cycles and sequences of steps or procedures and their causes and effects",
+     "Compare changing variables, factors, and circumstances",
+     "Offer alternatives to extend or deepen awareness of factors that contribute to particular outcomes",
+     "Act on feedback to revise understandings of how or why something is or works in particular ways"
+    ]
+   },
+   {
+    "code": "ELD-SI.4-12.Argue",
+    "items": [
+     "Generate questions about different perspectives",
+     "Support or challenge an opinion, premise, or interpretation",
+     "Clarify and elaborate ideas based on feedback",
+     "Evaluate changes in thinking, identifying trade-offs",
+     "Refine claims and reasoning based on new information or evidence"
+    ]
+   }
+  ],
+  "la": [
+   {
+    "code": "ELD-LA.9-12.Narrate.Interpretive",
+    "lead": "Interpret language arts narratives by",
+    "items": [
+     "Identifying themes or central ideas that develop over the course of a text",
+     "Analyzing how author choices about character attributes and actions relate to story elements (setting, event sequences, and context)",
+     "Evaluating the impact of specific word choices on meaning, tone, and explicit vs. implicit points of view"
+    ]
+   },
+   {
+    "code": "ELD-LA.9-12.Narrate.Expressive",
+    "lead": "Construct language arts narratives that",
+    "items": [
+     "Orient audience to context and one or multiple point(s) of view",
+     "Develop and describe characters and their relationships over a progression of experiences or events",
+     "Develop story, advancing the plot and themes with complications and resolutions, time and event sequences",
+     "Engage and adjust for audience"
+    ]
+   },
+   {
+    "code": "ELD-LA.9-12.Inform.Interpretive",
+    "lead": "Interpret informational texts in language arts by",
+    "items": [
+     "Identifying and/or summarizing central ideas",
+     "Analyzing descriptions and inferences in textual evidence for key attributes, qualities, characteristics, activities, and conceptual relationships",
+     "Evaluating cumulative impact and refinement of author’s key word choices over the course of text"
+    ]
+   },
+   {
+    "code": "ELD-LA.9-12.Inform.Expressive",
+    "lead": "Construct informational texts in language arts that",
+    "items": [
+     "Introduce and define topic and/or entity for audience",
+     "Establish an objective or neutral stance",
+     "Add precision, details, and clarity about complex attributes, qualities, characteristics, activities, and conceptual relationships",
+     "Develop coherence and cohesion throughout text"
+    ]
+   },
+   {
+    "code": "ELD-LA.9-12.Argue.Interpretive",
+    "lead": "Interpret language arts arguments by",
+    "items": [
+     "Identifying and summarizing central ideas of primary or secondary sources",
+     "Analyzing use of rhetoric and details to advance point of view or purpose",
+     "Evaluating and corroborating relevance and sufficiency of evidence as well as validity of reasoning to support claims"
+    ]
+   },
+   {
+    "code": "ELD-LA.9-12.Argue.Expressive",
+    "lead": "Construct language arts arguments that",
+    "items": [
+     "Introduce and develop precise claims and address counterclaims",
+     "Support claims and refute counterclaims with valid reasoning and relevant and sufficient evidence",
+     "Establish and maintain a formal style and objective tone",
+     "Logically organize claims, counterclaims, reasons, and evidence; offer a conclusion with recommendations"
+    ]
+   }
+  ]
+ },
+ "act": [
+  {
+   "code": "CLR 201",
+   "strand": "Close Reading",
+   "scoreRange": "13–15",
+   "text": "Locate basic facts (e.g., names, dates, events) clearly stated in a passage"
+  },
+  {
+   "code": "CLR 202",
+   "strand": "Close Reading",
+   "scoreRange": "13–15",
+   "text": "Draw simple logical conclusions about the main characters in somewhat challenging literary narratives"
+  },
+  {
+   "code": "CLR 301",
+   "strand": "Close Reading",
+   "scoreRange": "16–19",
+   "text": "Locate simple details at the sentence and paragraph level in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 302",
+   "strand": "Close Reading",
+   "scoreRange": "16–19",
+   "text": "Draw simple logical conclusions in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 401",
+   "strand": "Close Reading",
+   "scoreRange": "20–23",
+   "text": "Locate important details in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 402",
+   "strand": "Close Reading",
+   "scoreRange": "20–23",
+   "text": "Draw logical conclusions in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 403",
+   "strand": "Close Reading",
+   "scoreRange": "20–23",
+   "text": "Draw simple logical conclusions in more challenging passages"
+  },
+  {
+   "code": "CLR 404",
+   "strand": "Close Reading",
+   "scoreRange": "20–23",
+   "text": "Paraphrase some statements as they are used in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 501",
+   "strand": "Close Reading",
+   "scoreRange": "24–27",
+   "text": "Locate and interpret minor or subtly stated details in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 502",
+   "strand": "Close Reading",
+   "scoreRange": "24–27",
+   "text": "Locate important details in more challenging passages"
+  },
+  {
+   "code": "CLR 503",
+   "strand": "Close Reading",
+   "scoreRange": "24–27",
+   "text": "Draw subtle logical conclusions in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 504",
+   "strand": "Close Reading",
+   "scoreRange": "24–27",
+   "text": "Draw logical conclusions in more challenging passages"
+  },
+  {
+   "code": "CLR 505",
+   "strand": "Close Reading",
+   "scoreRange": "24–27",
+   "text": "Paraphrase virtually any statement as it is used in somewhat challenging passages"
+  },
+  {
+   "code": "CLR 506",
+   "strand": "Close Reading",
+   "scoreRange": "24–27",
+   "text": "Paraphrase some statements as they are used in more challenging passages"
+  },
+  {
+   "code": "CLR 601",
+   "strand": "Close Reading",
+   "scoreRange": "28–32",
+   "text": "Locate and interpret minor or subtly stated details in more challenging passages"
+  },
+  {
+   "code": "CLR 602",
+   "strand": "Close Reading",
+   "scoreRange": "28–32",
+   "text": "Locate important details in complex passages"
+  },
+  {
+   "code": "CLR 603",
+   "strand": "Close Reading",
+   "scoreRange": "28–32",
+   "text": "Draw subtle logical conclusions in more challenging passages"
+  },
+  {
+   "code": "CLR 604",
+   "strand": "Close Reading",
+   "scoreRange": "28–32",
+   "text": "Draw simple logical conclusions in complex passages"
+  },
+  {
+   "code": "CLR 605",
+   "strand": "Close Reading",
+   "scoreRange": "28–32",
+   "text": "Paraphrase virtually any statement as it is used in more challenging passages"
+  },
+  {
+   "code": "CLR 701",
+   "strand": "Close Reading",
+   "scoreRange": "33–36",
+   "text": "Locate and interpret minor or subtly stated details in complex passages"
+  },
+  {
+   "code": "CLR 702",
+   "strand": "Close Reading",
+   "scoreRange": "33–36",
+   "text": "Locate important details in highly complex passages"
+  },
+  {
+   "code": "CLR 703",
+   "strand": "Close Reading",
+   "scoreRange": "33–36",
+   "text": "Draw logical conclusions in complex passages"
+  },
+  {
+   "code": "CLR 704",
+   "strand": "Close Reading",
+   "scoreRange": "33–36",
+   "text": "Draw simple logical conclusions in highly complex passages"
+  },
+  {
+   "code": "CLR 705",
+   "strand": "Close Reading",
+   "scoreRange": "33–36",
+   "text": "Draw complex or subtle logical conclusions, often by synthesizing information from different portions of the passage"
+  },
+  {
+   "code": "CLR 706",
+   "strand": "Close Reading",
+   "scoreRange": "33–36",
+   "text": "Paraphrase statements as they are used in complex passages"
+  },
+  {
+   "code": "IDT 201",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "13–15",
+   "text": "Identify the topic of passages and distinguish the topic from the central idea or theme"
+  },
+  {
+   "code": "IDT 301",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "16–19",
+   "text": "Identify a clear central idea in straightforward paragraphs in somewhat challenging literary narratives"
+  },
+  {
+   "code": "IDT 401",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "20–23",
+   "text": "Infer a central idea in straightforward paragraphs in somewhat challenging literary narratives"
+  },
+  {
+   "code": "IDT 402",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "20–23",
+   "text": "Identify a clear central idea or theme in somewhat challenging passages or their paragraphs"
+  },
+  {
+   "code": "IDT 403",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "20–23",
+   "text": "Summarize key supporting ideas and details in somewhat challenging passages"
+  },
+  {
+   "code": "IDT 501",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "24–27",
+   "text": "Infer a central idea or theme in somewhat challenging passages or their paragraphs"
+  },
+  {
+   "code": "IDT 502",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "24–27",
+   "text": "Identify a clear central idea or theme in more challenging passages or their paragraphs"
+  },
+  {
+   "code": "IDT 503",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "24–27",
+   "text": "Summarize key supporting ideas and details in more challenging passages"
+  },
+  {
+   "code": "IDT 601",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "28–32",
+   "text": "Infer a central idea or theme in more challenging passages or their paragraphs"
+  },
+  {
+   "code": "IDT 602",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "28–32",
+   "text": "Summarize key supporting ideas and details in complex passages"
+  },
+  {
+   "code": "IDT 701",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "33–36",
+   "text": "Identify or infer a central idea or theme in complex passages or their paragraphs"
+  },
+  {
+   "code": "IDT 702",
+   "strand": "Central Ideas, Themes, and Summaries",
+   "scoreRange": "33–36",
+   "text": "Summarize key supporting ideas and details in highly complex passages"
+  },
+  {
+   "code": "REL 201",
+   "strand": "Relationships",
+   "scoreRange": "13–15",
+   "text": "Determine when (e.g., first, last, before, after) an event occurs in somewhat challenging passages"
+  },
+  {
+   "code": "REL 202",
+   "strand": "Relationships",
+   "scoreRange": "13–15",
+   "text": "Identify simple cause-effect relationships within a single sentence in a passage"
+  },
+  {
+   "code": "REL 301",
+   "strand": "Relationships",
+   "scoreRange": "16–19",
+   "text": "Identify clear comparative relationships between main characters in somewhat challenging literary narratives"
+  },
+  {
+   "code": "REL 302",
+   "strand": "Relationships",
+   "scoreRange": "16–19",
+   "text": "Identify simple cause-effect relationships within a single paragraph in somewhat challenging literary narratives"
+  },
+  {
+   "code": "REL 401",
+   "strand": "Relationships",
+   "scoreRange": "20–23",
+   "text": "Order simple sequences of events in somewhat challenging literary narratives"
+  },
+  {
+   "code": "REL 402",
+   "strand": "Relationships",
+   "scoreRange": "20–23",
+   "text": "Identify clear comparative relationships in somewhat challenging passages"
+  },
+  {
+   "code": "REL 403",
+   "strand": "Relationships",
+   "scoreRange": "20–23",
+   "text": "Identify clear cause-effect relationships in somewhat challenging passages"
+  },
+  {
+   "code": "REL 501",
+   "strand": "Relationships",
+   "scoreRange": "24–27",
+   "text": "Order sequences of events in somewhat challenging passages"
+  },
+  {
+   "code": "REL 502",
+   "strand": "Relationships",
+   "scoreRange": "24–27",
+   "text": "Understand implied or subtly stated comparative relationships in somewhat challenging passages"
+  },
+  {
+   "code": "REL 503",
+   "strand": "Relationships",
+   "scoreRange": "24–27",
+   "text": "Identify clear comparative relationships in more challenging passages"
+  },
+  {
+   "code": "REL 504",
+   "strand": "Relationships",
+   "scoreRange": "24–27",
+   "text": "Understand implied or subtly stated cause-effect relationships in somewhat challenging passages"
+  },
+  {
+   "code": "REL 505",
+   "strand": "Relationships",
+   "scoreRange": "24–27",
+   "text": "Identify clear cause-effect relationships in more challenging passages"
+  },
+  {
+   "code": "REL 601",
+   "strand": "Relationships",
+   "scoreRange": "28–32",
+   "text": "Order sequences of events in more challenging passages"
+  },
+  {
+   "code": "REL 602",
+   "strand": "Relationships",
+   "scoreRange": "28–32",
+   "text": "Understand implied or subtly stated comparative relationships in more challenging passages"
+  },
+  {
+   "code": "REL 603",
+   "strand": "Relationships",
+   "scoreRange": "28–32",
+   "text": "Identify clear comparative relationships in complex passages"
+  },
+  {
+   "code": "REL 604",
+   "strand": "Relationships",
+   "scoreRange": "28–32",
+   "text": "Understand implied or subtly stated cause-effect relationships in more challenging passages"
+  },
+  {
+   "code": "REL 605",
+   "strand": "Relationships",
+   "scoreRange": "28–32",
+   "text": "Identify clear cause-effect relationships in complex passages"
+  },
+  {
+   "code": "REL 701",
+   "strand": "Relationships",
+   "scoreRange": "33–36",
+   "text": "Order sequences of events in complex passages"
+  },
+  {
+   "code": "REL 702",
+   "strand": "Relationships",
+   "scoreRange": "33–36",
+   "text": "Understand implied or subtly stated comparative relationships in complex passages"
+  },
+  {
+   "code": "REL 703",
+   "strand": "Relationships",
+   "scoreRange": "33–36",
+   "text": "Identify clear comparative relationships in highly complex passages"
+  },
+  {
+   "code": "REL 704",
+   "strand": "Relationships",
+   "scoreRange": "33–36",
+   "text": "Understand implied or subtly stated cause-effect relationships in complex passages"
+  },
+  {
+   "code": "REL 705",
+   "strand": "Relationships",
+   "scoreRange": "33–36",
+   "text": "Identify clear cause-effect relationships in highly complex passages"
+  },
+  {
+   "code": "WME 201",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "13–15",
+   "text": "Understand the implication of a familiar word or phrase and of simple descriptive language"
+  },
+  {
+   "code": "WME 301",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "16–19",
+   "text": "Analyze how the choice of a specific word or phrase shapes meaning or tone in somewhat challenging passages when the effect is simple"
+  },
+  {
+   "code": "WME 302",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "16–19",
+   "text": "Interpret basic figurative language as it is used in a passage"
+  },
+  {
+   "code": "WME 401",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "20–23",
+   "text": "Analyze how the choice of a specific word or phrase shapes meaning or tone in somewhat challenging passages"
+  },
+  {
+   "code": "WME 402",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "20–23",
+   "text": "Interpret most words and phrases as they are used in somewhat challenging passages, including determining technical, connotative, and figurative meanings"
+  },
+  {
+   "code": "WME 501",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "24–27",
+   "text": "Analyze how the choice of a specific word or phrase shapes meaning or tone in somewhat challenging passages when the effect is subtle"
+  },
+  {
+   "code": "WME 502",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "24–27",
+   "text": "Analyze how the choice of a specific word or phrase shapes meaning or tone in more challenging passages"
+  },
+  {
+   "code": "WME 503",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "24–27",
+   "text": "Interpret virtually any word or phrase as it is used in somewhat challenging passages, including determining technical, connotative, and figurative meanings"
+  },
+  {
+   "code": "WME 504",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "24–27",
+   "text": "Interpret most words and phrases as they are used in more challenging passages, including determining technical, connotative, and figurative meanings"
+  },
+  {
+   "code": "WME 601",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "28–32",
+   "text": "Analyze how the choice of a specific word or phrase shapes meaning or tone in complex passages"
+  },
+  {
+   "code": "WME 602",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "28–32",
+   "text": "Interpret virtually any word or phrase as it is used in more challenging passages, including determining technical, connotative, and figurative meanings"
+  },
+  {
+   "code": "WME 603",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "28–32",
+   "text": "Interpret words and phrases in a passage that makes consistent use of figurative, general academic, domain-specific, or otherwise difficult language"
+  },
+  {
+   "code": "WME 701",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "33–36",
+   "text": "Analyze how the choice of a specific word or phrase shapes meaning or tone in passages when the effect is subtle or complex"
+  },
+  {
+   "code": "WME 702",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "33–36",
+   "text": "Interpret words and phrases as they are used in complex passages, including determining technical, connotative, and figurative meanings"
+  },
+  {
+   "code": "WME 703",
+   "strand": "Word Meanings and Word Choice",
+   "scoreRange": "33–36",
+   "text": "Interpret words and phrases in a passage that makes extensive use of figurative, general academic, domain-specific, or otherwise difficult language"
+  },
+  {
+   "code": "TST 201",
+   "strand": "Text Structure",
+   "scoreRange": "13–15",
+   "text": "Analyze how one or more sentences in passages relate to the whole passage when the function is stated or clearly indicated"
+  },
+  {
+   "code": "TST 301",
+   "strand": "Text Structure",
+   "scoreRange": "16–19",
+   "text": "Analyze how one or more sentences in somewhat challenging passages relate to the whole passage when the function is simple"
+  },
+  {
+   "code": "TST 302",
+   "strand": "Text Structure",
+   "scoreRange": "16–19",
+   "text": "Identify a clear function of straightforward paragraphs in somewhat challenging literary narratives"
+  },
+  {
+   "code": "TST 401",
+   "strand": "Text Structure",
+   "scoreRange": "20–23",
+   "text": "Analyze how one or more sentences in somewhat challenging passages relate to the whole passage"
+  },
+  {
+   "code": "TST 402",
+   "strand": "Text Structure",
+   "scoreRange": "20–23",
+   "text": "Infer the function of straightforward paragraphs in somewhat challenging literary narratives"
+  },
+  {
+   "code": "TST 403",
+   "strand": "Text Structure",
+   "scoreRange": "20–23",
+   "text": "Identify a clear function of paragraphs in somewhat challenging passages"
+  },
+  {
+   "code": "TST 404",
+   "strand": "Text Structure",
+   "scoreRange": "20–23",
+   "text": "Analyze the overall structure of somewhat challenging passages"
+  },
+  {
+   "code": "TST 501",
+   "strand": "Text Structure",
+   "scoreRange": "24–27",
+   "text": "Analyze how one or more sentences in somewhat challenging passages relate to the whole passage when the function is subtle"
+  },
+  {
+   "code": "TST 502",
+   "strand": "Text Structure",
+   "scoreRange": "24–27",
+   "text": "Analyze how one or more sentences in more challenging passages relate to the whole passage"
+  },
+  {
+   "code": "TST 503",
+   "strand": "Text Structure",
+   "scoreRange": "24–27",
+   "text": "Infer the function of paragraphs in somewhat challenging passages"
+  },
+  {
+   "code": "TST 504",
+   "strand": "Text Structure",
+   "scoreRange": "24–27",
+   "text": "Identify a clear function of paragraphs in more challenging passages"
+  },
+  {
+   "code": "TST 505",
+   "strand": "Text Structure",
+   "scoreRange": "24–27",
+   "text": "Analyze the overall structure of more challenging passages"
+  },
+  {
+   "code": "TST 601",
+   "strand": "Text Structure",
+   "scoreRange": "28–32",
+   "text": "Analyze how one or more sentences in complex passages relate to the whole passage"
+  },
+  {
+   "code": "TST 602",
+   "strand": "Text Structure",
+   "scoreRange": "28–32",
+   "text": "Infer the function of paragraphs in more challenging passages"
+  },
+  {
+   "code": "TST 603",
+   "strand": "Text Structure",
+   "scoreRange": "28–32",
+   "text": "Analyze the overall structure of complex passages"
+  },
+  {
+   "code": "TST 701",
+   "strand": "Text Structure",
+   "scoreRange": "33–36",
+   "text": "Analyze how one or more sentences in passages relate to the whole passage when the function is subtle or complex"
+  },
+  {
+   "code": "TST 702",
+   "strand": "Text Structure",
+   "scoreRange": "33–36",
+   "text": "Identify or infer the function of paragraphs in complex passages"
+  },
+  {
+   "code": "TST 703",
+   "strand": "Text Structure",
+   "scoreRange": "33–36",
+   "text": "Analyze the overall structure of highly complex passages"
+  },
+  {
+   "code": "PPV 201",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "13–15",
+   "text": "Recognize a clear intent of an author or narrator in somewhat challenging literary narratives"
+  },
+  {
+   "code": "PPV 301",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "16–19",
+   "text": "Recognize a clear intent of an author or narrator in somewhat challenging passages"
+  },
+  {
+   "code": "PPV 401",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "20–23",
+   "text": "Identify a clear purpose of somewhat challenging passages and how that purpose shapes content and style"
+  },
+  {
+   "code": "PPV 402",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "20–23",
+   "text": "Understand point of view in somewhat challenging passages"
+  },
+  {
+   "code": "PPV 501",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "24–27",
+   "text": "Infer a purpose in somewhat challenging passages and how that purpose shapes content and style"
+  },
+  {
+   "code": "PPV 502",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "24–27",
+   "text": "Identify a clear purpose of more challenging passages and how that purpose shapes content and style"
+  },
+  {
+   "code": "PPV 503",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "24–27",
+   "text": "Understand point of view in more challenging passages"
+  },
+  {
+   "code": "PPV 601",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "28–32",
+   "text": "Infer a purpose in more challenging passages and how that purpose shapes content and style"
+  },
+  {
+   "code": "PPV 602",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "28–32",
+   "text": "Understand point of view in complex passages"
+  },
+  {
+   "code": "PPV 701",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "33–36",
+   "text": "Identify or infer a purpose in complex passages and how that purpose shapes content and style"
+  },
+  {
+   "code": "PPV 702",
+   "strand": "Purpose and Point of View",
+   "scoreRange": "33–36",
+   "text": "Understand point of view in highly complex passages"
+  },
+  {
+   "code": "ARG 201",
+   "strand": "Arguments",
+   "scoreRange": "13–15",
+   "text": "Analyze how one or more sentences in passages offer reasons for or support a claim when the relationship is clearly indicated"
+  },
+  {
+   "code": "ARG 301",
+   "strand": "Arguments",
+   "scoreRange": "16–19",
+   "text": "Analyze how one or more sentences in somewhat challenging passages offer reasons for or support a claim when the relationship is simple"
+  },
+  {
+   "code": "ARG 401",
+   "strand": "Arguments",
+   "scoreRange": "20–23",
+   "text": "Analyze how one or more sentences in somewhat challenging passages offer reasons for or support a claim"
+  },
+  {
+   "code": "ARG 402",
+   "strand": "Arguments",
+   "scoreRange": "20–23",
+   "text": "Identify a clear central claim in somewhat challenging passages"
+  },
+  {
+   "code": "ARG 501",
+   "strand": "Arguments",
+   "scoreRange": "24–27",
+   "text": "Analyze how one or more sentences in more challenging passages offer reasons for or support a claim"
+  },
+  {
+   "code": "ARG 502",
+   "strand": "Arguments",
+   "scoreRange": "24–27",
+   "text": "Infer a central claim in somewhat challenging passages"
+  },
+  {
+   "code": "ARG 503",
+   "strand": "Arguments",
+   "scoreRange": "24–27",
+   "text": "Identify a clear central claim in more challenging passages"
+  },
+  {
+   "code": "ARG 601",
+   "strand": "Arguments",
+   "scoreRange": "28–32",
+   "text": "Analyze how one or more sentences in complex passages offer reasons for or support a claim"
+  },
+  {
+   "code": "ARG 602",
+   "strand": "Arguments",
+   "scoreRange": "28–32",
+   "text": "Infer a central claim in more challenging passages"
+  },
+  {
+   "code": "ARG 701",
+   "strand": "Arguments",
+   "scoreRange": "33–36",
+   "text": "Analyze how one or more sentences in passages offer reasons for or support a claim when the relationship is subtle or complex"
+  },
+  {
+   "code": "ARG 702",
+   "strand": "Arguments",
+   "scoreRange": "33–36",
+   "text": "Identify or infer a central claim in complex passages"
+  },
+  {
+   "code": "ARG 703",
+   "strand": "Arguments",
+   "scoreRange": "33–36",
+   "text": "Identify a clear central claim in highly complex passages"
+  },
+  {
+   "code": "SYN 201",
+   "strand": "Multiple Texts",
+   "scoreRange": "13–15",
+   "text": "Make simple comparisons between two passages"
+  },
+  {
+   "code": "SYN 301",
+   "strand": "Multiple Texts",
+   "scoreRange": "16–19",
+   "text": "Make straightforward comparisons between two passages"
+  },
+  {
+   "code": "SYN 401",
+   "strand": "Multiple Texts",
+   "scoreRange": "20–23",
+   "text": "Draw logical conclusions using information from two literary narratives"
+  },
+  {
+   "code": "SYN 501",
+   "strand": "Multiple Texts",
+   "scoreRange": "24–27",
+   "text": "Draw logical conclusions using information from two informational texts"
+  },
+  {
+   "code": "SYN 601",
+   "strand": "Multiple Texts",
+   "scoreRange": "28–32",
+   "text": "Draw logical conclusions using information from multiple portions of two literary narratives"
+  },
+  {
+   "code": "SYN 701",
+   "strand": "Multiple Texts",
+   "scoreRange": "33–36",
+   "text": "Draw logical conclusions using information from multiple portions of two informational texts"
+  }
+ ]
+}

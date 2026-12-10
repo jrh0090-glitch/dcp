@@ -1420,7 +1420,7 @@ window.UNIT = {
    ],
    "other": "Plan and draft in any language; final paragraph in English. Packet A includes a paragraph frame.",
    "f": {
-    "State Standard(s)/ACT Standard(s) for 9-12": "AL ELA (2021) Grade 9: 9c; Recurring R4, R5, R6\nACT Reading: CLR 401\nWIDA: ELD-LA.9-12.Argue.Expressive",
+    "State Standard(s)/ACT Standard(s) for 9-12": "AL ELA (2021) Grade 9: 9c; Recurring R4 (if typed), R5, R6\nACT Reading: CLR 401\nWIDA: ELD-LA.9-12.Argue.Expressive",
     "Learning Target(s)": "I can write a paragraph that makes a claim about the narrator, supports it with two pieces of evidence, and answers a counterclaim.\nI can use a translator with the round-trip check to move my draft into English.",
     "Pre-Planned Questions (Consider DOK Levels.)": "DOK 2: Which two pieces of evidence best support your claim?\nDOK 3: What would the narrator say about your claim, and how do you answer him?",
     "Bellringer": "(5 min) Teacher models the 30-second round-trip check with one sentence on the board.",
