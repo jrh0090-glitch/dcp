@@ -57,6 +57,8 @@ body.other .es,body.other .esi{display:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
 .seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.pchoice{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.pchoice span{font-weight:700;color:var(--t)}
 .msg{font-size:14px;color:light-dark(#3d4a56,#c8cdd2)}
 .view{display:none;max-width:860px;margin:0 auto;padding:16px 16px 48px}
 .view.on{display:block}
@@ -84,6 +86,7 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
     <button role="tab" data-v="overview">Overview</button>
     <button role="tab" data-v="guide">Teacher Guide</button>
     <button role="tab" data-v="plans">Lesson Plans</button>
+    <button role="tab" data-v="canvas">Canvas</button>
     <button role="tab" data-v="packet-a">Packet A</button>
     <button role="tab" data-v="packet-b">Packet B</button>
     <button role="tab" data-v="families">Families</button>
@@ -98,6 +101,7 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
   </span>
   <span class="msg" id="msg" role="status"></span>
   <a class="btn" id="errBtn" style="margin-left:auto;text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="https://github.com/jrh0090-glitch/dcp/issues/new">Report an error</a>
+  <div class="pchoice" id="pChoice" hidden role="group" aria-label="Print for"><span>Print for:</span><button class="btn primary" type="button" data-pl="es">Spanish speakers</button><button class="btn primary" type="button" data-pl="other">Other home languages</button><button class="btn" type="button" data-pl="cancel">Cancel</button></div>
 </div>
 
 <!-- OVERVIEW -->
@@ -120,7 +124,8 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
     <thead><tr><th>Tab</th><th>What it is</th><th>Who it’s for</th></tr></thead>
     <tbody>
             <tr><td>Teacher Guide</td><td>One page per 45-minute section: timing, key moves, cognates, what to watch for. Model paragraphs at the end.</td><td>Teachers</td></tr>
-      <tr><td>Lesson Plans</td><td>Build my week (a filled-in HCS weekly lesson plan to download), Canvas assignment text, and a Copy button on every plan field.</td><td>Teachers</td></tr>
+      <tr><td>Lesson Plans</td><td>Build my week: a filled-in HCS weekly lesson plan to download. Single-field Copy buttons are tucked underneath.</td><td>Teachers</td></tr>
+      <tr><td>Canvas</td><td>Each assignment’s title, bilingual instructions, and rubric criteria, ready to paste into Canvas.</td><td>Teachers</td></tr>
       <tr><td>Packet A</td><td>Bilingual student packet, scaffolded language, same thinking and same tasks as Packet B.</td><td>Students</td></tr>
       <tr><td>Packet B</td><td>Bilingual student packet at grade-level academic language.</td><td>Students</td></tr>
       <tr><td>Families</td><td>One-page letter home in English and Spanish.</td><td>Families</td></tr>
@@ -143,7 +148,7 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
   <ul>
     <li><strong>Print or save as PDF</strong> prints the tab you’re on. Every page of a student packet carries its name (Packet A or Packet B) in words and a shape, so the label survives black-and-white copying.</li>
     <li>On the packet and Families tabs, <strong>Other home languages</strong> hides the Spanish and turns the vocabulary column into a blank column students fill in for their own language.</li>
-    <li>On the Lesson Plans tab, <strong>Build my week</strong> downloads a filled-in weekly lesson plan, and <strong>For Canvas</strong> has each assignment ready to paste.</li>
+    <li>On the Lesson Plans tab, <strong>Build my week</strong> downloads a filled-in weekly lesson plan. The Canvas tab has each assignment ready to paste.</li>
   </ul>
   <p class="msg" style="color:var(--muted)">Standards sources: <a href="https://www.alabamaachieves.org/wp-content/uploads/2021/08/2021-Alabama-English-Language-Arts-Course-of-Study.pdf">2021 Alabama Course of Study: ELA</a> · <a href="https://www.act.org/content/act/en/college-and-career-readiness/standards/reading-standards.html">ACT Reading CCR Standards</a> · <a href="https://wida.wisc.edu/sites/default/files/resource/WIDA-ELD-Standards-Framework-2020-Edition-Grades-9-12.pdf">WIDA ELD Standards Framework, 2020, Grades 9-12</a></p>
 </div>
@@ -285,6 +290,11 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
 .wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;margin:12px 0}
 .wk label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--t)}
 .wk input,.wk select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.more>summary{cursor:pointer;list-style:none;font:600 16px "Source Sans 3",sans-serif;color:var(--t);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 16px;min-height:44px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"▸ "}
+.more[open]>summary::before{content:"▾ "}
+.more>summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wk.days{grid-template-columns:minmax(0,1fr);max-width:560px}
 .wk.days label{flex-direction:row;align-items:center;gap:12px}
 .wk.days label::first-line{}
@@ -305,16 +315,24 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
   </div>
   <div class="wk days" id="wkDays"></div>
   <p><button class="btn primary" id="wkBtn" type="button">Download my week (.xlsx)</button> <span class="msg" id="wkMsg" role="status"></span></p>
-  <h3>Or copy one field at a time</h3>
-  <p>Each block below is one 45-minute section. Click <strong>Copy</strong> beside a field and paste it into column B beside the same label on the day you teach that section.</p>
-  <p class="msg" style="color:var(--muted)">This version corrects the district template’s inconsistencies: every day has the same fields in the same order and all ten accommodation options.</p>
 </div>
+<details class="more">
+  <summary>Copy one field at a time</summary>
+  <div class="sheet">
+    <p>For pasting into a lesson plan you’ve already started. Click <strong>Copy</strong> beside a field and paste it into column B beside the same label on the day you teach that section.</p>
+    <p class="msg" style="color:var(--muted)">This version corrects the district template’s inconsistencies: every day has the same fields in the same order and all ten accommodation options.</p>
+  </div>
+  <div id="planList"></div>
+</details>
+</section>
+
+<!-- CANVAS -->
+<section class="view" id="canvas">
 <div class="sheet" id="canvasSheet">
   <h2>For Canvas</h2>
   <p>Each assignment below is ready to paste into a new Canvas assignment. <strong>Copy instructions</strong> keeps the formatting, so English and Spanish land in the Canvas editor as two paragraphs. Points and due dates are yours to set.</p>
   <div id="canvasList"></div>
 </div>
-<div id="planList"></div>
 </section>
 
 <!-- PACKETS -->
@@ -637,6 +655,7 @@ function show(id){
  langSeg.hidden=!(id.startsWith('packet')||id==='families');
  msg.textContent="";
  window.scrollTo(0,0);
+ const pc=document.getElementById('pChoice'); if(pc) pc.hidden=true;
 }
 tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.v;show(t.dataset.v)}));
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -774,7 +793,7 @@ function buildWeek(ExcelJS, PLANS, ACC, picks, hdr){
 /* ---------- report an error ---------- */
 {
  const ISSUES="https://github.com/jrh0090-glitch/dcp/issues/new";
- const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",families:"Families"};
+ const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",families:"Families",canvas:"Canvas"};
  const errBtn=document.getElementById('errBtn');
  function setErr(){
   const tab=names[currentId()]||"Overview";
@@ -789,7 +808,7 @@ function buildWeek(ExcelJS, PLANS, ACC, picks, hdr){
 /* ---------- print ---------- */
 const PRINT_CSS=`@page{size:letter;margin:.6in .6in .6in}
 body{background:#fff!important}
-.top,.bar,.cp{display:none!important}
+.top,.bar,.cp,.more>summary{display:none!important}
 .view{display:none!important;max-width:none;padding:0}
 .view.on{display:block!important}
 .sheet{box-shadow:none;border-radius:0;padding:0;margin:0;break-after:page}
@@ -818,7 +837,21 @@ async function getDownloads(){
 }
 getDownloads();
 function currentId(){return (document.querySelector('.view.on')||{}).id||"overview"}
-document.getElementById('printBtn').addEventListener('click',async()=>{
+const pChoice=document.getElementById('pChoice');
+function setLang(l){langSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===l)));document.body.classList.toggle('other',l==="other");}
+document.getElementById('printBtn').addEventListener('click',()=>{
+ const id=currentId();
+ if(id.startsWith('packet')||id==='families'){pChoice.hidden=false;pChoice.querySelector('button').focus();return}
+ doPrint();
+});
+pChoice.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ pChoice.hidden=true;
+ if(b.dataset.pl==="cancel")return;
+ setLang(b.dataset.pl);
+ doPrint();
+});
+async function doPrint(){
  const id=currentId();
  const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
  if(!inFrame){window.print();return}
@@ -826,13 +859,13 @@ document.getElementById('printBtn').addEventListener('click',async()=>{
  if(!downloads){msg.textContent="Printing is blocked inside this viewer. Ask for the downloadable copy of this page, open it in your browser, then print.";return}
  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
  const sec=document.getElementById(id).outerHTML.replace('class="view"','class="view on"');
- const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",families:"Families"};
+ const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",families:"Families",canvas:"Canvas"};
  const other=document.body.classList.contains('other')&&(id.startsWith('packet')||id==='families');
  const doc=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tell-Tale Heart ${names[id]}</title><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"><style>${css}\n:root{color-scheme:light}body{background:#fff}.view{display:block;max-width:860px}.cp{display:none}</style></head><body class="${other?"other":""}">${sec}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`;
  const fname=`Tell-Tale Heart - ${names[id]}${other?" (other languages)":""}.html`;
  try{await downloads.save({filename:fname,data:doc});msg.textContent="Saved. Open the file in your browser and it will open the print dialog. Choose your printer or Save as PDF."}
  catch(err){msg.textContent=(err&&err.code==="declined")?"Download cancelled.":"This viewer can’t save files. Ask for the downloadable copy of this page, open it in your browser, then print."}
-});
+}
 }
 </script>
 </body>
