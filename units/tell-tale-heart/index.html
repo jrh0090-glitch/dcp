@@ -60,6 +60,10 @@ body.other .only-other{display:block}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
 .seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 12px;min-height:44px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.cvsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.cvsel>span:first-child{font-weight:700;color:var(--t)}
+.chipv{font:inherit;font-size:15px;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.chipv[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
 .pchoice{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
 .pchoice span{font-weight:700;color:var(--t)}
 .msg{font-size:14px;color:light-dark(#3d4a56,#c8cdd2)}
@@ -92,6 +96,7 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
     <button role="tab" data-v="canvas">Canvas</button>
     <button role="tab" data-v="packet-a">Packet A</button>
     <button role="tab" data-v="packet-b">Packet B</button>
+    <button role="tab" data-v="creative">Creative Project</button>
     <button role="tab" data-v="families">Families</button>
   </nav>
 </header>
@@ -131,6 +136,7 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
       <tr><td>Canvas</td><td>Each assignment’s title, bilingual instructions, and rubric criteria, ready to paste into Canvas.</td><td>Teachers</td></tr>
       <tr><td>Packet A</td><td>Bilingual student packet, scaffolded language, same thinking and same tasks as Packet B.</td><td>Students</td></tr>
       <tr><td>Packet B</td><td>Bilingual student packet at grade-level academic language.</td><td>Students</td></tr>
+      <tr><td>Creative Project</td><td>Optional handout with three project choices, printed separately so it’s only copied when used. Version A and B match the packets.</td><td>Students</td></tr>
       <tr><td>Families</td><td>One-page letter home in English and Spanish.</td><td>Families</td></tr>
     </tbody>
   </table>
@@ -230,7 +236,7 @@ th{background:var(--t-soft);color:#1b3462;font-size:14px}
 <div class="sheet">
   <h2>Section 4 (optional) · Creative project (45 min)</h2>
   <p><strong>Students will</strong> choose one of three projects that shows how the narrator’s point of view shapes what we believe, and explain one choice they made.</p>
-  <p><strong>Materials:</strong> Packet A or B, Part 7; blank paper and colored pencils for Option 2.</p>
+  <p><strong>Materials:</strong> the Creative Project handout (Version A or B, matching each student’s packet); blank paper and colored pencils for Option 2.</p>
   <table class="stack"><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody>
     <tr><td>5 min</td><td>Students read the three options and choose one. Show the checklist.</td></tr>
     <tr><td>5 min</td><td>Model one option briefly, including the creator’s note.</td></tr>
@@ -363,6 +369,10 @@ body.other .blank{display:block}
 </style>
 <section class="view" id="packet-a"><div id="pkA"></div></section>
 <section class="view" id="packet-b"><div id="pkB"></div></section>
+<section class="view" id="creative">
+  <div class="cvsel" role="group" aria-label="Version"><span>Version:</span><button type="button" class="chipv" aria-pressed="true" data-cv="A">A ●</button><button type="button" class="chipv" aria-pressed="false" data-cv="B">B ■</button><span class="msg">Give students the same version as their packet.</span></div>
+  <div id="crA"></div><div id="crB" hidden></div>
+</section>
 <section class="view" id="families">
 <div class="sheet fam">
   <h2>What we’re reading: “The Tell-Tale Heart”<span class="es" style="font-size:.75em">Lo que estamos leyendo: «El corazón delator»</span></h2>
@@ -533,6 +543,10 @@ function packet(v){
   <li>${bi(["I explain how each piece of evidence supports my claim.","Explico cómo cada evidencia apoya mi afirmación."])}</li>
   <li>${bi(["I answer what the narrator would say.","Respondo a lo que diría el narrador."])}</li>
   <li>${bi(["I did the round-trip check on every sentence I translated.","Hice la prueba de ida y vuelta con cada oración que traduje."])}</li></ul></div>`);
+ return s.join('');
+}
+function creative(v){
+ const s=[];
  // Part 7 creative project
  const OPTS = v==="A" ? [
   [["Option 1 · Write: the old man’s night","Opción 1 · Escribe: la noche del viejo"],["Tell the eighth night as the old man. What do you hear? What do you think is happening?","Cuenta la octava noche como si fueras el viejo. ¿Qué oyes? ¿Qué crees que está pasando?"],["I heard ___. I thought it was ___. I was afraid because ___.","Oí ___. Pensé que era ___. Tenía miedo porque ___."]],
@@ -543,11 +557,11 @@ function packet(v){
   [["Option 2 · Draw: four panels","Opción 2 · Dibuja: cuatro cuadros"],["Turn one moment of the story into a four-panel comic. Use thought bubbles for what the narrator believes and captions for what is really happening, so the gap between them is visible.","Convierte un momento del cuento en una historieta de cuatro cuadros. Usa burbujas de pensamiento para lo que cree el narrador y textos para lo que de verdad pasa, de modo que se vea la diferencia entre los dos."]],
   [["Option 3 · Speak: the 60-second defense","Opción 3 · Habla: la defensa de 60 segundos"],["Write and perform a 60-second monologue insisting you are perfectly reasonable about something small. Use at least two of the narrator’s techniques (addressing “you,” offering care as proof, rising intensity, denying before accused) and be ready to name them.","Escribe y presenta un monólogo de 60 segundos en el que insistes en que eres perfectamente razonable sobre algo pequeño. Usa al menos dos técnicas del narrador (hablarle a “ti”, presentar el cuidado como prueba, aumentar la intensidad, negar antes de que te acusen) y prepárate para nombrarlas."]]
  ];
- s.push(`<div class="sheet pk ${v}">${run(v)}<span class="part">${il(["Part 7 · Creative project (optional)","Parte 7 · Proyecto creativo (opcional)"])}</span>
+ s.push(`<div class="sheet pk ${v}">${run(v)}<span class="part">${il(["Creative project (optional)","Proyecto creativo (opcional)"])}</span>
   <p>${bi(["Choose one option. You may create in English, Spanish, both, or your home language.","Elige una opción. Puedes crear en inglés, en español, en los dos o en tu idioma."])}</p>
   ${OPTS.map(o=>`<div class="box"><b>${il(o[0])}</b><p>${bi(o[1])}</p>${o[2]?`<p style="font-size:14px"><b>${il(["Start with","Empieza con"])}:</b> ${bi(o[2])}</p>`:""}</div>`).join('')}
   <p><b>${il(["I chose option","Elegí la opción"])}:</b> ____</p></div>`);
- s.push(`<div class="sheet pk ${v}">${run(v)}<span class="part">${il(["Part 7 · Creative project (continued)","Parte 7 · Proyecto creativo (continuación)"])}</span>
+ s.push(`<div class="sheet pk ${v}">${run(v)}<span class="part">${il(["Creative project (continued)","Proyecto creativo (continuación)"])}</span>
   <h3>${il(["Plan or create here","Planea o crea aquí"])}</h3>
   <div style="border:1.5px dashed var(--pc);border-radius:6px;height:330px;margin:8px 0 14px"></div>
   <h3>${il(["Creator’s note","Nota del creador"])}</h3>
@@ -613,7 +627,7 @@ const PLANS = [
   "State Standard(s)/ACT Standard(s) for 9-12":"AL ELA (2021) Grade 9: 4; Recurring R2\nACT Reading: PPV 402\nWIDA: ELD-LA.9-12.Narrate.Expressive",
   "Learning Target(s)":"I can create a piece that shows how the narrator’s point of view shapes what we believe.\nI can explain one choice I made, using a detail from the story.",
   "Pre-Planned Questions (Consider DOK Levels.)":"DOK 2: What would the old man have known that the narrator never tells us?\nDOK 3: Which of the narrator’s tricks make him seem sane, and how does your project use or reveal them?",
-  "Bellringer":"(5 min) Students read the three options in Packet Part 7 and choose one. Teacher shows the checklist.",
+  "Bellringer":"(5 min) Students read the three options on the Creative Project handout and choose one. Teacher shows the checklist.",
   "Before (Strategy/Description)":"(5 min) Teacher briefly models one option, including the creator’s note.",
   "During (Strategy/Description)":"(28 min) Students create: Option 1 writes the eighth night from the old man’s point of view; Option 2 draws a four-panel comic contrasting what the narrator believes with what is happening; Option 3 writes and rehearses a 60-second monologue using two of the narrator’s techniques.",
   "After (Strategy/Description)":"(7 min) Students write the creator’s note explaining one choice. Volunteers share.",
@@ -646,6 +660,9 @@ function plans(){
 /* ---------- render ---------- */
 document.getElementById('pkA').innerHTML = packet("A");
 document.getElementById('pkB').innerHTML = packet("B");
+document.getElementById('crA').innerHTML = creative("A");
+document.getElementById('crB').innerHTML = creative("B");
+document.querySelector('.cvsel').addEventListener('click',e=>{const b=e.target.closest('.chipv');if(!b)return;document.querySelectorAll('.chipv').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('crA').hidden=b.dataset.cv!=='A';document.getElementById('crB').hidden=b.dataset.cv!=='B';});
 document.getElementById('planList').innerHTML = plans();
 
 /* ---------- tabs ---------- */
@@ -656,7 +673,7 @@ function show(id){
  if(!document.getElementById(id)) id="overview";
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===id));
  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===id));
- langSeg.hidden=!(id.startsWith('packet')||id==='families');
+ langSeg.hidden=!(id.startsWith('packet')||id==='families'||id==='creative');
  msg.textContent="";
  window.scrollTo(0,0);
  const pc=document.getElementById('pChoice'); if(pc) pc.hidden=true;
@@ -696,9 +713,9 @@ const CANVAS=[
   en:"Is the narrator of “The Tell-Tale Heart” sane or mad? Write one paragraph in English that states a claim, supports it with at least two pieces of evidence from the story, explains how the evidence supports your claim, and responds to what the narrator would say. You may plan and draft in any language. If you translate, use the 30-second round-trip check on every sentence.",
   es:"¿Está cuerdo o loco el narrador de «El corazón delator»? Escribe un párrafo en inglés que presente una afirmación, la apoye con al menos dos evidencias del cuento, explique cómo la evidencia apoya tu afirmación y responda a lo que diría el narrador. Puedes planear y escribir borradores en cualquier idioma. Si traduces, usa la prueba de ida y vuelta de 30 segundos con cada oración.",
   rubric:[["Claim","States whether the narrator is sane or mad."],["Evidence","Gives two pieces of evidence from the story."],["Explanation","Explains how each piece of evidence supports the claim."],["Counterclaim","Answers what the narrator would say."]]},
- {sec:"Section 4 (optional)",title:"The Tell-Tale Heart: Creative Project",sub:"On paper, or file upload for digital work (Packet Part 7)",
-  en:"Choose one option in Part 7 of your packet: write the eighth night from the old man’s point of view, draw a four-panel comic, or perform a 60-second defense using the narrator’s tricks. Then write your creator’s note: explain one choice you made and why, using a detail from the story. You may create in English, Spanish, both, or your home language.",
-  es:"Elige una opción de la Parte 7 de tu paquete: escribe la octava noche desde el punto de vista del viejo, dibuja una historieta de cuatro cuadros o presenta una defensa de 60 segundos con los trucos del narrador. Después escribe tu nota del creador: explica una decisión que tomaste y por qué, con un detalle del cuento. Puedes crear en inglés, en español, en los dos o en tu idioma.",
+ {sec:"Section 4 (optional)",title:"The Tell-Tale Heart: Creative Project",sub:"On paper, or file upload for digital work (Creative Project handout)",
+  en:"Choose one option on your creative project handout: write the eighth night from the old man’s point of view, draw a four-panel comic, or perform a 60-second defense using the narrator’s tricks. Then write your creator’s note: explain one choice you made and why, using a detail from the story. You may create in English, Spanish, both, or your home language.",
+  es:"Elige una opción de tu hoja del proyecto creativo: escribe la octava noche desde el punto de vista del viejo, dibuja una historieta de cuatro cuadros o presenta una defensa de 60 segundos con los trucos del narrador. Después escribe tu nota del creador: explica una decisión que tomaste y por qué, con un detalle del cuento. Puedes crear en inglés, en español, en los dos o en tu idioma.",
   rubric:[["Central question","Connects to whether we can trust the narrator."],["Evidence","Uses two details or events from the story (Option 3: two of the narrator’s techniques)."],["Creator’s note","Explains one choice and why."],["Complete","The project is finished for its form."]]}
 ];
 const cvStore=[];
@@ -797,7 +814,7 @@ function buildWeek(ExcelJS, PLANS, ACC, picks, hdr){
 /* ---------- report an error ---------- */
 {
  const ISSUES="https://github.com/jrh0090-glitch/dcp/issues/new";
- const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",families:"Families",canvas:"Canvas"};
+ const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",creative:"Creative Project",families:"Families",canvas:"Canvas"};
  const errBtn=document.getElementById('errBtn');
  function setErr(){
   const tab=names[currentId()]||"Overview";
@@ -812,9 +829,10 @@ function buildWeek(ExcelJS, PLANS, ACC, picks, hdr){
 /* ---------- print ---------- */
 const PRINT_CSS=`@page{size:letter;margin:.6in .6in .6in}
 body{background:#fff!important}
-.top,.bar,.cp,.more>summary{display:none!important}
+.top,.bar,.cp,.more>summary,.cvsel{display:none!important}
 .view{display:none!important;max-width:none;padding:0}
 .view.on{display:block!important}
+[hidden]{display:none!important}
 .sheet{box-shadow:none;border-radius:0;padding:0;margin:0;break-after:page}
 .sheet:last-child{break-after:auto}
 .es{color:#333!important}
@@ -845,7 +863,7 @@ const pChoice=document.getElementById('pChoice');
 function setLang(l){langSeg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l===l)));document.body.classList.toggle('other',l==="other");}
 document.getElementById('printBtn').addEventListener('click',()=>{
  const id=currentId();
- if(id.startsWith('packet')||id==='families'){pChoice.hidden=false;pChoice.querySelector('button').focus();return}
+ if(id.startsWith('packet')||id==='families'||id==='creative'){pChoice.hidden=false;pChoice.querySelector('button').focus();return}
  doPrint();
 });
 pChoice.addEventListener('click',e=>{
@@ -863,8 +881,8 @@ async function doPrint(){
  if(!downloads){msg.textContent="Printing is blocked inside this viewer. Ask for the downloadable copy of this page, open it in your browser, then print.";return}
  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');
  const sec=document.getElementById(id).outerHTML.replace('class="view"','class="view on"');
- const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",families:"Families",canvas:"Canvas"};
- const other=document.body.classList.contains('other')&&(id.startsWith('packet')||id==='families');
+ const names={overview:"Overview",guide:"Teacher Guide",plans:"Lesson Plans","packet-a":"Packet A","packet-b":"Packet B",creative:"Creative Project",families:"Families",canvas:"Canvas"};
+ const other=document.body.classList.contains('other')&&(id.startsWith('packet')||id==='families'||id==='creative');
  const doc=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tell-Tale Heart ${names[id]}</title><link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"><style>${css}\n:root{color-scheme:light}body{background:#fff}.view{display:block;max-width:860px}.cp{display:none}</style></head><body class="${other?"other":""}">${sec}<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>`;
  const fname=`Tell-Tale Heart - ${names[id]}${other?" (other languages)":""}.html`;
  try{await downloads.save({filename:fname,data:doc});msg.textContent="Saved. Open the file in your browser and it will open the print dialog. Choose your printer or Save as PDF."}
