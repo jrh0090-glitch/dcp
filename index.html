@@ -133,11 +133,12 @@ const FILTERS = [
   {key:"grade", label:"Suggested grade", opts:[9,10,11,12], show:v=>"Grade "+v},
   {key:"type", label:"Type", opts:["Short story","Novel","Concept module"]},
   {key:"length", label:"Length", opts:["One block","Several days"]},
-  {key:"lang", label:"Written in", opts:["English","Spanish"]}
+  {key:"lang", label:"Written in", opts:["English","Spanish"]},
+  {key:"focus", label:"Focus", opts:["Social and emotional learning (SEL)"]}
 ];
 const SPINE = {"Short story":"#1d3767","Novel":"#3d7a1f","Concept module":"#c22033"};
 const STATUS = {ready:["Ready","st-ready"],progress:["In progress","st-progress"],planned:["Planned","st-planned"]};
-const state = {q:"", grade:null, type:null, length:null, lang:null};
+const state = {q:"", grade:null, type:null, length:null, lang:null, focus:null};
 const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const fold = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
@@ -156,13 +157,14 @@ fEl.addEventListener('click',e=>{
 const qEl=document.getElementById('q');
 qEl.addEventListener('input',()=>{state.q=qEl.value;render()});
 document.getElementById('clear').addEventListener('click',()=>{
-  state.q="";qEl.value="";["grade","type","length","lang"].forEach(k=>state[k]=null);
+  state.q="";qEl.value="";["grade","type","length","lang","focus"].forEach(k=>state[k]=null);
   fEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));render();qEl.focus();
 });
 
 function match(u){
   if(state.grade!==null && u.grade!==state.grade) return false;
   for(const k of ["type","length","lang"]) if(state[k]!==null && u[k]!==state[k]) return false;
+  if(state.focus==="Social and emotional learning (SEL)" && !u.sel) return false;
   const q=fold(state.q).trim(); if(!q) return true;
   return q.split(/\s+/).every(w=>fold([u.title,u.titleEs,u.author].join(" ")).includes(w));
 }
@@ -174,14 +176,14 @@ function card(u){
     <h3>“${esc(u.title)}”</h3>
     ${u.titleEs?`<div class="es" lang="es">«${esc(u.titleEs)}»</div>`:""}
     <div class="by">${esc(u.author)}${u.year?`, ${u.year}`:""}</div>
-    <div class="meta"><span>Grade ${u.grade}</span><span>${esc(u.length)}</span>${u.lang!=="English"?`<span>Written in ${esc(u.lang)}</span>`:""}</div>
+    <div class="meta"><span>Grade ${u.grade}</span><span>${esc(u.length)}</span>${u.lang!=="English"?`<span>Written in ${esc(u.lang)}</span>`:""}${u.sel?`<span>SEL</span>`:""}</div>
     ${u.question?`<p class="q"><b>Central question</b>${esc(u.question)}</p>`:""}
     <div class="go">${go}</div>
   </article>`;
 }
 function render(){
   const hits=ALL.filter(match);
-  const filtered = state.q.trim() || ["grade","type","length","lang"].some(k=>state[k]!==null);
+  const filtered = state.q.trim() || ["grade","type","length","lang","focus"].some(k=>state[k]!==null);
   document.getElementById('clear').hidden=!filtered;
   const ready=hits.filter(u=>u.status==="ready").length;
   document.getElementById('count').textContent = filtered

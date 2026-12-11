@@ -45,6 +45,7 @@ window.DCP_CATALOG = [
     title: "And of Clay Are We Created",
     titleEs: "De barro estamos hechos",
     author: "Isabel Allende",
+    sel: true, // social and emotional learning (SEL) focus: the central question or main task is itself social-emotional
     year: null,
     type: "Short story",
     grade: 12,

@@ -24,6 +24,8 @@ units/<slug>/data.js      window.UNIT = { ... }  (everything else)
 
 Then add the unit to `catalog.js` with `status: "ready"` and `href: "units/<slug>/"`.
 
+If the unit has a social and emotional learning (SEL) focus, add `sel: true` to its catalog entry. The bar: the unit's central question or main task is itself about social and emotional learning, not just one discussion question. Not every unit gets it. Say in one line in the Teacher Guide where the SEL work lives. The home page "Focus: Social and emotional learning (SEL)" filter picks it up automatically.
+
 ### index.html
 
 Copy `units/tell-tale-heart/index.html`. Keep the head, the two script tags, and the three templates; replace what is inside each template:
