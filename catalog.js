@@ -55,5 +55,27 @@ window.DCP_CATALOG = [
     question: "When the whole country is watching, who is responsible for saving Azucena?",
     status: "ready",
     href: "units/and-of-clay/"
+  },
+  {
+    title: "Who’s Telling the Story?",
+    titleEs: "¿Quién cuenta la historia?",
+    subtitle: "Concept module: point of view",
+    type: "Concept module",
+    grade: 9,
+    length: "One section (45 min)",
+    question: "Who is telling this story, and what are they leaving out?",
+    status: "ready",
+    href: "units/point-of-view/"
+  },
+  {
+    title: "Why We Tell Stories",
+    titleEs: "Por qué contamos historias",
+    subtitle: "Concept module: storytelling",
+    type: "Concept module",
+    grade: 9,
+    length: "One block",
+    question: "Why do people tell stories?",
+    status: "ready",
+    href: "units/why-we-tell-stories/"
   }
 ];
