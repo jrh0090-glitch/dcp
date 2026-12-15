@@ -23,18 +23,21 @@ body.other .only-other{display:block}
 .top h1{font-size:clamp(24px,3.4vw,36px);margin:0}
 .top .by{opacity:.8;font-size:14px;margin:.35em 0 0}
 .brand{display:flex;align-items:center;gap:16px;margin-bottom:14px}
-.brand .ttl{margin-left:8px}
+.brand .ttl{margin-left:6px}
+.brand .logo{width:84px;height:84px;flex:none;display:block}
+@media(max-width:600px){.brand .logo{width:60px;height:60px}}
+.brand .au{margin:4px 0 0;font:600 17px/1.25 "Source Sans 3",system-ui,sans-serif;color:rgba(255,255,255,.9)}
 .brand .unit{margin:2px 0 0;font:600 18px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--sun)}
-.brand .logo{width:72px;height:72px;flex:none}
+
 .brand .home{display:flex;align-items:center;gap:16px;text-decoration:none}
 .brand .home:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:6px}
 .unav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
 .unav a{color:#fff;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
 .unav a:hover,.unav a:focus-visible{border-bottom-color:var(--sun);outline:none}
 @media(max-width:700px){.brand{flex-wrap:wrap}.unav{margin-left:0;width:100%}}
-.brand .esol{flex:none;background:#fff;border-radius:8px;padding:5px;display:grid;place-items:center}
-.brand .esol img{height:62px;width:auto;display:block}
-@media(max-width:600px){.brand .logo{width:52px;height:52px}.brand .esol img{height:46px}}
+
+
+
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .tabs button{flex:none;font:inherit;font-size:15px;border:0;background:transparent;color:inherit;opacity:.75;padding:10px 14px;min-height:44px;border-radius:8px 8px 0 0;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--desk);color:light-dark(#1b3462,#e6ecf5);opacity:1;font-weight:700}
@@ -155,3 +158,21 @@ table{margin:6px 0 8px}
 /* unit-page header extras */
 .brand .home img{display:block}
 .view{outline:none}
+
+/* link strip above the header, footer with the ESOL Program logo */
+.strip{background:#13264a;color:#fff}
+.strip nav{padding:6px max(4vw,16px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;font-size:13px;font-weight:600}
+.strip a{color:rgba(255,255,255,.92);text-decoration:none;border-bottom:2px solid transparent;padding:3px 0}
+.strip a:hover,.strip a:focus-visible{color:#fff;border-bottom-color:#f8bd00;outline:none}
+@media(max-width:700px){.strip nav{justify-content:flex-start}}
+footer.sf{background:#1d3767;color:#dfe6f2;border-top:5px solid #79b943}
+.sf .ft{max-width:860px;margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.sf .esol{flex:none;background:#fff;border-radius:6px;padding:4px;display:grid;place-items:center}
+.sf .esol img{height:44px;width:auto;display:block}
+.sf p{margin:0;font-size:13px;color:#b9c4d8}
+/* toolbar: Print is solid dark green; Report an error is a red outline */
+.btn.print{background:#3d7a1f;border-color:#3d7a1f;color:#fff;font-weight:700}
+.btn.print:hover{background:#336818}
+.btn.err{background:var(--paper);border:1.5px solid #c22033;color:#c22033;font-weight:700}
+.btn.err:hover{background:#fbeaec}
+@media print{.strip,footer.sf{display:none!important}}

@@ -83,24 +83,24 @@ const req = REPO+"/issues/new?title="+encodeURIComponent("Request: ")+"&body="+e
 document.title = `${U.title} · Huntsville City Schools District Curriculum`;
 const app = document.createElement("div");
 app.innerHTML = `
+<div class="strip"><nav aria-label="Site"><a href="${ROOT}">All units</a><a href="${ROOT}how.html">How these units work</a><a href="${ROOT}standards.html">Standards tracker</a><a href="${ROOT}about.html">About</a><a href="${req}" target="_blank" rel="noopener">Request a unit</a></nav></div>
 <header class="top">
   <div class="brand">
-    <a class="home" href="${ROOT}" aria-label="Home: Huntsville City Schools District Curriculum"><img class="logo" src="${ROOT}assets/hcs.png" alt="Huntsville City Schools"><span class="esol"><img src="${ROOT}assets/esol.png" alt="ESOL Program"></span></a>
-    <div class="ttl"><h1>“${esc(U.title)}”</h1></div>
-    <nav class="unav" aria-label="Site"><a href="${ROOT}how.html">How these units work</a><a href="${ROOT}standards.html">Standards tracker</a><a href="${ROOT}about.html">About</a><a href="${req}" target="_blank" rel="noopener">Request a unit</a></nav>
+    <a class="home" href="${ROOT}" aria-label="Home: Huntsville City Schools District Curriculum"><img class="logo" src="${ROOT}assets/hcs.png" alt="Huntsville City Schools"></a>
+    <div class="ttl"><h1>“${esc(U.title)}”</h1>${U.author?`<p class="au">${esc(U.author)}</p>`:""}</div>
   </div>
   <nav class="tabs" role="tablist" aria-label="Unit sections">${TABS.map(t=>`<button role="tab" id="tab-${t[0]}" aria-controls="${t[0]}" data-v="${t[0]}" tabindex="-1">${t[1]}</button>`).join('')}</nav>
 </header>
 <div class="bar">
-  <button class="btn primary" id="printBtn" type="button">Print or save as PDF</button>
+  <button class="btn print" id="printBtn" type="button">Print or save as PDF</button>
   <span class="seg" id="langSeg" hidden role="group" aria-label="Home language column">
     <button type="button" aria-pressed="true" data-l="es">Spanish speakers</button>
     <button type="button" aria-pressed="false" data-l="other">Other home languages</button>
   </span>
   <span class="msg" id="msg" role="status"></span>
   <a class="btn" id="timeBtn" style="margin-left:auto;text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${TIME_FORM}">Time saved this week? (30 sec)</a>
-  <a class="btn" id="errBtn" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${REPO}/issues/new">Report an error</a>
-  <div class="pchoice" id="pChoice" hidden role="group" aria-label="Print for"><span>Print for:</span><button class="btn primary" type="button" data-pl="es">Spanish speakers</button><button class="btn primary" type="button" data-pl="other">Other home languages</button><button class="btn" type="button" data-pl="cancel">Cancel</button></div>
+  <a class="btn err" id="errBtn" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" href="${REPO}/issues/new">Report an error</a>
+  <div class="pchoice" id="pChoice" hidden role="group" aria-label="Print for"><span>Print for:</span><button class="btn print" type="button" data-pl="es">Spanish speakers</button><button class="btn print" type="button" data-pl="other">Other home languages</button><button class="btn" type="button" data-pl="cancel">Cancel</button></div>
 </div>
 <section class="view" id="overview" role="tabpanel" aria-labelledby="tab-overview">${tpl("t-overview")||""}</section>
 <section class="view" id="guide" role="tabpanel" aria-labelledby="tab-guide">${tpl("t-guide")||""}</section>
@@ -142,6 +142,9 @@ ${NAMES.creative?`<section class="view" id="creative" role="tabpanel" aria-label
 </section>`:""}
 ${NAMES.families?`<section class="view" id="families" role="tabpanel" aria-labelledby="tab-families">${tpl("t-families")}</section>`:""}`;
 document.body.prepend(...app.childNodes);
+const foot=document.createElement("footer");foot.className="sf";
+foot.innerHTML=`<div class="ft"><span class="esol"><img src="${ROOT}assets/esol.png" alt="ESOL Program, Huntsville City Schools"></span><p>Prototype. This site stores no grades or student information.</p></div>`;
+document.body.appendChild(foot);
 // Mark Spanish in the HTML templates for screen readers
 document.querySelectorAll(".es:not([lang]),.esi:not([lang])").forEach(el=>el.setAttribute("lang","es"));
 

@@ -1,0 +1,21 @@
+/* Shared site chrome for the site pages (home, How these units work, Standards tracker, About):
+   thin link strip, header with the HCS logo, footer with the ESOL Program logo.
+   Unit pages get the same pieces from unit.css. */
+.strip{background:#13264a;color:#fff}
+.strip nav{max-width:1100px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;font-size:13px;font-weight:600}
+.strip a{color:rgba(255,255,255,.92);text-decoration:none;border-bottom:2px solid transparent;padding:3px 0}
+.strip a:hover,.strip a:focus-visible{color:#fff;border-bottom-color:#f8bd00;outline:none}
+@media(max-width:700px){.strip nav{justify-content:flex-start}}
+header{background:#1d3767;color:#fff;border-bottom:5px solid #79b943}
+.hd{max-width:1100px;margin:0 auto;padding:18px 16px;display:flex;align-items:center;gap:16px}
+.hd .home{display:flex;align-items:center;gap:18px;color:#fff;text-decoration:none}
+.hd .home:focus-visible{outline:3px solid #f8bd00;outline-offset:4px;border-radius:6px}
+.hd img.hcs{width:84px;height:84px;flex:none;display:block}
+.hd h1{font-size:clamp(22px,2.8vw,32px);margin:0;max-width:18em;color:#fff}
+@media(max-width:600px){.hd img.hcs{width:60px;height:60px}}
+footer.sf{background:#1d3767;color:#dfe6f2;border-top:5px solid #79b943}
+.sf .ft{max-width:1100px;margin:0 auto;padding:18px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.sf .esol{flex:none;background:#fff;border-radius:6px;padding:4px;display:grid;place-items:center}
+.sf .esol img{height:44px;width:auto;display:block}
+.sf p{margin:0;font-size:13px;color:#b9c4d8}
+@media print{.strip,footer.sf{display:none!important}}
