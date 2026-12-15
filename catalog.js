@@ -31,27 +31,29 @@ window.DCP_CATALOG = [
   },
   {
     title: "The Lottery",
-    titleEs: "",
+    titleEs: "La lotería",
     author: "Shirley Jackson",
     year: 1948,
     type: "Short story",
     grade: 11,
     length: "One block",
     lang: "English",
-    question: "",
-    status: "planned"
+    question: "Is Tessie Hutchinson a victim or a hypocrite?",
+    status: "ready",
+    href: "units/the-lottery/"
   },
   {
     title: "And of Clay Are We Created",
     titleEs: "De barro estamos hechos",
     author: "Isabel Allende",
     sel: true, // social and emotional learning (SEL) focus: the central question or main task is itself social-emotional
-    year: null,
+    year: 1989,
     type: "Short story",
     grade: 12,
-    length: "One block",
+    length: "Two blocks",
     lang: "Spanish",
-    question: "",
-    status: "planned"
+    question: "When the whole country is watching, who is responsible for saving Azucena?",
+    status: "ready",
+    href: "units/and-of-clay/"
   }
 ];
