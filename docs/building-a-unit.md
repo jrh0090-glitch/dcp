@@ -24,6 +24,8 @@ units/<slug>/data.js      window.UNIT = { ... }  (everything else)
 
 Then add the unit to `catalog.js` with `status: "ready"` and `href: "units/<slug>/"`.
 
+For a concept module (not a story), set `quote: false` in data.js so the title shows without quotation marks, and set `subtitle: "Concept module: <topic>"` (for example, "Concept module: point of view"). The subtitle shows under the title where a story shows its author. In catalog.js, give the entry `type: "Concept module"`, the same `subtitle`, and no author or year; leave out `lang` if there's no original-language text.
+
 If the unit has a social and emotional learning (SEL) focus, add `sel: true` to its catalog entry. The bar: the unit's central question or main task is itself about social and emotional learning, not just one discussion question. Not every unit gets it. Say in one line in the Teacher Guide where the SEL work lives. The home page "Focus: Social and emotional learning (SEL)" filter picks it up automatically.
 
 ### index.html

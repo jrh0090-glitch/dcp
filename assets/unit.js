@@ -2,12 +2,13 @@
    A unit page supplies:
      - <template id="t-overview">, <template id="t-guide">, optional <template id="t-families"> (plain HTML)
      - window.UNIT (from the unit's data.js): metadata, vocabulary, packet sheets, creative sheets, plans, Canvas
-   This file builds the header, tabs, toolbar, packets, lesson plans, Build my week, Canvas, printing, and error reports.
+   This file builds the header, tabs, toolbar, packets, lesson plans, Canvas, printing, and error reports.
    Change it here and every unit updates. */
 (function(){
 "use strict";
 const U = window.UNIT;
-const ROOT = new URL("../", document.currentScript.src).href;       // site root (one level above /assets/)
+const ROOT = new URL("../", document.currentScript.src).href;
+const SLUG = (location.pathname.match(/units\/([^/]+)/)||[])[1]||"";       // site root (one level above /assets/)
 const REPO = "https://github.com/jrh0090-glitch/dcp";
 const TIME_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdDJ5dMy_Xv89FXZo5zcgd28niLbZhix-rAxfXIbfzTPWCxHA/viewform"; // weekly time-saved check-in (Google Form)
 
@@ -22,8 +23,10 @@ function il(T, v){ T=pick(T,v); if(T==null) return ""; if(typeof T==="string") r
 const lines = n => Array.from({length:n},()=>'<div class="lines"></div>').join('');
 
 /* ---------- packet blocks ---------- */
+// Story titles show in quotation marks; a concept module sets quote: false in data.js.
+const QT=(t,es)=>U.quote===false?esc(t):(es?`«${esc(t)}»`:`“${esc(t)}”`);
 function runHead(v){
-  return `<div class="run"><b>Packet ${v}<span class="esi" lang="es"> · Paquete ${v}</span></b><span>“${esc(U.title)}”${U.titleEs?`<span class="esi" lang="es"> · «${esc(U.titleEs)}»</span>`:""}</span><span class="mark" aria-hidden="true">${v==="A"?"●":"■"}</span></div>`;
+  return `<div class="run"><b>Packet ${v}<span class="esi" lang="es"> · Paquete ${v}</span></b><span>${QT(U.title)}${U.titleEs?`<span class="esi" lang="es"> · ${QT(U.titleEs,1)}</span>`:""}</span><span class="mark" aria-hidden="true">${v==="A"?"●":"■"}</span></div>`;
 }
 function vtable(ids, v, hideMarks){
   const col = v==="A" ? ["Simple meaning","Significado sencillo"] : ["In the story","En el cuento"];
@@ -83,11 +86,11 @@ const req = REPO+"/issues/new?title="+encodeURIComponent("Request: ")+"&body="+e
 document.title = `${U.title} · Huntsville City Schools District Curriculum`;
 const app = document.createElement("div");
 app.innerHTML = `
-<div class="strip"><nav aria-label="Site"><a href="${ROOT}">All units</a><a href="${ROOT}how.html">How these units work</a><a href="${ROOT}standards.html">Standards tracker</a><a href="${ROOT}about.html">About</a><a href="${req}" target="_blank" rel="noopener">Request a unit</a></nav></div>
+<div class="strip"><nav aria-label="Site"><a href="${ROOT}">All units</a><a href="${ROOT}week.html">Build my week</a><a href="${ROOT}how.html">How these units work</a><a href="${ROOT}standards.html">Standards tracker</a><a href="${ROOT}about.html">About</a><a href="${req}" target="_blank" rel="noopener">Request a unit</a></nav></div>
 <header class="top">
   <div class="brand">
     <a class="home" href="${ROOT}" aria-label="Home: Huntsville City Schools District Curriculum"><img class="logo" src="${ROOT}assets/hcs.png" alt="Huntsville City Schools"></a>
-    <div class="ttl"><h1>“${esc(U.title)}”</h1>${U.author?`<p class="au">${esc(U.author)}</p>`:""}</div>
+    <div class="ttl"><h1>${QT(U.title)}</h1>${U.author?`<p class="au">${esc(U.author)}</p>`:U.subtitle?`<p class="au">${esc(U.subtitle)}</p>`:""}</div>
   </div>
   <nav class="tabs" role="tablist" aria-label="Unit sections">${TABS.map(t=>`<button role="tab" id="tab-${t[0]}" aria-controls="${t[0]}" data-v="${t[0]}" tabindex="-1">${t[1]}</button>`).join('')}</nav>
 </header>
@@ -107,16 +110,8 @@ app.innerHTML = `
 ${NAMES.plans?`<section class="view" id="plans" role="tabpanel" aria-labelledby="tab-plans">
 <div class="sheet">
   <h2>Build my week</h2>
-  <p>Choose which section you’ll teach on which day. Leave a day blank for your own lessons. You’ll get the full HCS weekly lesson plan as a spreadsheet, with those days filled in and the accommodations checked. Open it in Google Sheets, add your own days, and turn it in.</p>
-  <div class="wk">
-    <label>Teacher<input id="wkTeacher" autocomplete="name"></label>
-    <label>Week of<input id="wkWeek" placeholder="1/12/27 - 1/16/27"></label>
-    <label>School<input id="wkSchool"></label>
-    <label>Grade<input id="wkGrade" value="${esc(U.grade||"")}"></label>
-  </div>
-  <div class="wk days" id="wkDays"></div>
-  <p><button class="btn primary" id="wkBtn" type="button">Download my week (.xlsx)</button> <span class="msg" id="wkMsg" role="status"></span></p>
-  <p class="msg" style="color:var(--muted)">Used a unit this week? <a href="${TIME_FORM}" target="_blank" rel="noopener">Tell us about how much time it saved</a>. It takes 30 seconds, and no names are collected.</p>
+  <p>Plan your week with any sections from any unit on this site, up to two sections a day (one 90-minute block). You’ll get the full HCS weekly lesson plan as a spreadsheet, with those days filled in and the accommodations checked.</p>
+  <p><a class="btn primary" id="wkLink" style="text-decoration:none;display:inline-flex;align-items:center" href="${ROOT}week.html${SLUG?"?unit="+encodeURIComponent(SLUG):""}">Build my week with this unit</a></p>
 </div>
 <details class="more">
   <summary>Copy one field at a time</summary>
@@ -220,7 +215,6 @@ if(NAMES.plans){
     const ok=await copyText(copyStore[+b.dataset.c]);
     b.textContent=ok?"Copied":"Select and copy"; setTimeout(()=>{b.textContent="Copy"},1600);
   });
-  buildMyWeek();
 }
 
 /* ---------- Canvas ---------- */
@@ -262,58 +256,6 @@ async function saveFile(name, data, okMsg, el){
   if(!downloads){el.textContent="This viewer can’t save files. Open the page in your browser instead.";return}
   try{await downloads.save({filename:name,data});el.textContent=okMsg}
   catch(err){el.textContent=(err&&err.code==="declined")?"Download cancelled.":"This viewer couldn’t save the file."}
-}
-
-/* ---------- Build my week ---------- */
-function buildMyWeek(){
-  const DAYN=['Monday','Tuesday','Wednesday','Thursday','Friday'];
-  document.getElementById('wkDays').innerHTML=DAYN.map((d,i)=>`<label><span style="width:96px">${d}</span><select id="wkD${i}"><option value="">My own lesson</option>${PLANS.map((p,pi)=>`<option value="${pi}"${i===pi&&pi<2?' selected':''}>${esc(p.t)}</option>`).join('')}</select></label>`).join('');
-  let xlLoad=null;
-  const loadXL=()=>{if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(!xlLoad)xlLoad=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=ROOT+'assets/exceljs.min.js';sc.onload=()=>res(window.ExcelJS);sc.onerror=()=>{xlLoad=null;rej(new Error('load'))};document.head.appendChild(sc)});return xlLoad};
-  const wkMsg=document.getElementById('wkMsg');
-  document.getElementById('wkBtn').addEventListener('click',async()=>{
-    const picks=DAYN.map((_,i)=>document.getElementById('wkD'+i).value);
-    const val=id=>document.getElementById(id).value.trim();
-    const hdr={teacher:val('wkTeacher'),week:val('wkWeek'),school:val('wkSchool'),grade:val('wkGrade'),subject:'English'};
-    wkMsg.textContent='Building…';
-    try{
-      const XL=await loadXL();
-      const buf=await weekSheet(XL,picks,hdr);
-      const fname='Lesson plans'+(hdr.week?' - week of '+hdr.week.replace(/[^0-9A-Za-z -]/g,'-'):'')+'.xlsx';
-      await saveFile(fname,new Blob([buf]),'Downloaded. Open it in Google Sheets (File, then Import) or Excel.',wkMsg);
-    }catch(e){wkMsg.textContent='Couldn’t build the spreadsheet. Try again.'}
-  });
-}
-function weekSheet(ExcelJS,picks,hdr){
-  const wb=new ExcelJS.Workbook(); const ws=wb.addWorksheet('6-12 LP Template',{pageSetup:{orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
-  ws.columns=[{width:26},{width:15},{width:15},{width:15},{width:15},{width:15},{width:4},{width:12},{width:12},{width:12},{width:12}];
-  const NAVY='FF1D3767', SOFT='FFE6ECF5', thin={style:'thin',color:{argb:'FFB8C4D6'}};
-  const box=c=>{c.border={top:thin,left:thin,bottom:thin,right:thin}};
-  let r=1;
-  const put=(row,col,v,o={})=>{const c=ws.getCell(row,col);c.value=v;c.alignment=Object.assign({wrapText:true,vertical:'top'},o.align||{});if(o.bold||o.color)c.font={bold:!!o.bold,color:o.color?{argb:o.color}:undefined};if(o.fill)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:o.fill}};return c};
-  const merge=(row,a,b)=>{if(b>a)ws.mergeCells(row,a,row,b)};
-  const nl=(t,ch)=>String(t||'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/ch)),0);
-  merge(r,1,11);put(r,1,'Huntsville City Schools Lesson Plan Template for 6-12',{bold:true,fill:NAVY,color:'FFFFFFFF',align:{horizontal:'center',vertical:'middle'}});ws.getRow(r).height=24;r++;
-  put(r,1,'Teacher:',{bold:true});merge(r,2,5);put(r,2,hdr.teacher||'');put(r,6,'Week of:',{bold:true});merge(r,7,11);put(r,7,hdr.week||'');r++;
-  put(r,1,'Subject:',{bold:true});put(r,2,hdr.subject||'English');put(r,3,'Grade:',{bold:true});merge(r,4,5);put(r,4,hdr.grade||'');put(r,6,'School:',{bold:true});merge(r,7,11);put(r,7,hdr.school||'');r+=2;
-  const LEFT=[FIELDS[0],FIELDS[1],FIELDS[2],null,FIELDS[3],FIELDS[4],FIELDS[5],FIELDS[6],FIELDS[7],FIELDS[8]];
-  ['Monday','Tuesday','Wednesday','Thursday','Friday'].forEach((d,di)=>{
-    const p=picks[di]!==''&&picks[di]!=null?PLANS[+picks[di]]:null;
-    merge(r,1,11);put(r,1,d+(p?`  ·  DCP: “${U.title},” ${p.t}`:''),{bold:true,fill:NAVY,color:'FFFFFFFF'});ws.getRow(r).height=20;r++;
-    merge(r,1,6);put(r,1,'Daily Instructional Focus',{bold:true,fill:SOFT});merge(r,7,11);put(r,7,'Scaffolding/Differentiated Instruction/Accommodations',{bold:true,fill:SOFT});r++;
-    LEFT.forEach((L,i)=>{
-      let h=1;
-      if(L){put(r,1,L,{bold:true});merge(r,2,6);const v=p?p.f[L]||'':'';put(r,2,v);h=Math.max(nl(L,24),nl(v,68))}
-      else{merge(r,1,6);put(r,1,'Strategic Teaching Activities',{bold:true,fill:SOFT})}
-      const on=p&&(p.acc.includes(i)||i===9);
-      put(r,7,on?'☑':'☐',{align:{horizontal:'center'}});merge(r,8,11);
-      const t=i===9?ACC[9]+(p?' '+p.other:''):ACC[i];put(r,8,t);
-      h=Math.max(h,nl(t,44));ws.getRow(r).height=Math.max(18,h*15+4);
-      for(let c=1;c<=11;c++)box(ws.getCell(r,c));r++;
-    });
-    put(r,1,'Notes',{bold:true});merge(r,2,11);const n=p?p.f['Notes']||'':'';put(r,2,n);ws.getRow(r).height=Math.max(18,nl(n,110)*15+4);for(let c=1;c<=11;c++)box(ws.getCell(r,c));r+=2;
-  });
-  return wb.xlsx.writeBuffer();
 }
 
 /* ---------- report an error ---------- */

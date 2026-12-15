@@ -28,6 +28,7 @@ a{color:inherit}
 
  <div class="strip"><nav aria-label="Site">
   <a href="./">All units</a>
+  <a href="week.html">Build my week</a>
   <a href="how.html">How these units work</a>
   <a href="standards.html">Standards tracker</a>
   <a href="about.html">About</a>
@@ -155,10 +156,10 @@ function card(u){
   const go = u.status==="ready" && u.href ? `<a href="${esc(u.href)}">Open the unit</a>` : `<span>${u.status==="progress"?"Being built now":"Coming later"}</span>`;
   return `<article class="card" style="--spine:${SPINE[u.type]||"#1d3767"}">
     <span class="status ${st[1]}">${st[0]}</span>
-    <h3>“${esc(u.title)}”</h3>
-    ${u.titleEs?`<div class="es" lang="es">«${esc(u.titleEs)}»</div>`:""}
-    <div class="by">${esc(u.author)}${u.year?`, ${u.year}`:""}</div>
-    <div class="meta"><span>Grade ${u.grade}</span><span>${esc(u.length)}</span>${u.lang!=="English"?`<span>Written in ${esc(u.lang)}</span>`:""}${u.sel?`<span>SEL</span>`:""}</div>
+    <h3>${u.type==="Concept module"?esc(u.title):`“${esc(u.title)}”`}</h3>
+    ${u.titleEs?`<div class="es" lang="es">${u.type==="Concept module"?esc(u.titleEs):`«${esc(u.titleEs)}»`}</div>`:""}
+    ${u.author?`<div class="by">${esc(u.author)}${u.year?`, ${u.year}`:""}</div>`:u.subtitle?`<div class="by">${esc(u.subtitle)}</div>`:""}
+    <div class="meta"><span>Grade ${u.grade}</span><span>${esc(u.length)}</span>${u.lang&&u.lang!=="English"?`<span>Written in ${esc(u.lang)}</span>`:""}${u.sel?`<span>SEL</span>`:""}</div>
     ${u.question?`<p class="q"><b>Central question</b>${esc(u.question)}</p>`:""}
     <div class="go">${go}</div>
   </article>`;

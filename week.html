@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build My Week · Huntsville City Schools District Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a school library catalog: calm, quick to scan, teacher-first.
+   IDEA: a library shelf; each unit is a card with its spine color by type.
+   PICTURE: the search box and the shelf of cards, filling the first screen.
+   COLOUR and TYPE: HCS navy, ring green, apple red, gold; Roboto Slab headings, Source Sans 3 body.
+   LAYOUT: header, search and filters in a band, shelves by type, footer links. */
+:root{color-scheme:light dark;--navy:#1d3767;--green:#79b943;--red:#c22033;--gold:#f8bd00;--desk:light-dark(#e6ecf4,#0e1a30);--paper:light-dark(#fff,#16233d);--ink:light-dark(#16181b,#eef2f8);--muted:light-dark(#4f5a60,#b6c0cf);--line:light-dark(#c5d0e0,#2c3c5c);--soft:light-dark(#e6ecf5,#1f2f4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.15;margin:0 0 .4em;text-wrap:balance}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+ <div class="strip"><nav aria-label="Site">
+  <a href="./">All units</a>
+  <a href="week.html">Build my week</a>
+  <a href="how.html">How these units work</a>
+  <a href="standards.html">Standards tracker</a>
+  <a href="about.html">About</a>
+  <a id="reqLink" href="https://github.com/jrh0090-glitch/dcp/issues/new" target="_blank" rel="noopener">Request a unit</a>
+</nav></div>
+<header>
+  <div class="hd">
+    <a class="home" href="./" aria-label="Home: Huntsville City Schools District Curriculum"><img class="hcs" src="assets/hcs.png" alt="Huntsville City Schools">
+    <h1>Huntsville City Schools District Curriculum</h1></a>
+  </div>
+</header>
+<style>
+main{max-width:900px;margin:0 auto;padding:28px 16px 48px}
+.sheet{background:var(--paper);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:clamp(20px,4vw,40px);margin-bottom:18px}
+.sheet h2{color:light-dark(var(--navy),#dbe5f5);font-size:clamp(24px,3vw,30px)}
+.sheet p{max-width:70ch}
+.muted{color:var(--muted)}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--navy);background:var(--paper);color:light-dark(var(--navy),#dbe5f5);cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.hdr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;margin:14px 0 20px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:light-dark(var(--navy),#dbe5f5)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.day{display:grid;grid-template-columns:7em 1fr 1fr;gap:8px 12px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.day h3{margin:0 0 12px;font-size:18px;color:light-dark(var(--navy),#dbe5f5)}
+@media(max-width:640px){.day{grid-template-columns:1fr}.day h3{margin:0}}
+.msg{font-size:14px;color:var(--muted)}
+</style>
+<main>
+<div class="sheet">
+  <h2>Build my week</h2>
+  <p>Pick up to two sections for each day, one for each half of a 90-minute block, from any unit on this site. Leave a day as “My own lesson” for anything else. You’ll get the full HCS weekly lesson plan as a spreadsheet, with those days filled in and the accommodations checked. Open it in Google Sheets or Excel, add your own days, and turn it in.</p>
+  <div class="hdr">
+    <label class="f">Teacher<input id="wkTeacher" autocomplete="name"></label>
+    <label class="f">Week of<input id="wkWeek" placeholder="1/12/27 - 1/16/27"></label>
+    <label class="f">School<input id="wkSchool"></label>
+    <label class="f">Grade<input id="wkGrade"></label>
+  </div>
+  <div id="days"><p class="muted">Loading the units…</p></div>
+  <p style="margin-top:18px"><button class="btn primary" id="wkBtn" type="button">Download my week (.xlsx)</button> <span class="msg" id="wkMsg" role="status"></span></p>
+  <p class="msg">Used a unit this week? <a id="timeLink" target="_blank" rel="noopener" href="#">Tell us about how much time it saved</a>. It takes 30 seconds, and no names are collected.</p>
+</div>
+</main>
+<script src="catalog.js"></script>
+<script>
+(function(){
+"use strict";
+const TIME_FORM="https://docs.google.com/forms/d/e/1FAIpQLSdDJ5dMy_Xv89FXZo5zcgd28niLbZhix-rAxfXIbfzTPWCxHA/viewform";
+document.getElementById("timeLink").href=TIME_FORM;
+const esc=t=>String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ACC=["Give Oral Prompts","Directions Read Aloud","Use of Graphic Organizers","Visual or Multimodal Presentations","Provide Extended Time","Provide Extra Examples/Models","Provide Supplementary Materials","Bilingual Dictionaries/Translators","Assign Peer Tutor","Other (please list):"];
+const FIELDS=["State Standard(s)/ACT Standard(s) for 9-12","Learning Target(s)","Pre-Planned Questions (Consider DOK Levels.)","Bellringer","Before (Strategy/Description)","During (Strategy/Description)","After (Strategy/Description)","Assessment (Formative/Summative)","Extension","Notes"];
+const DAYN=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const UNITS=[]; // {slug,title,quote,grade,plans}
+
+/* ---- read every ready unit's own data file ---- */
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+async function loadUnits(){
+  for(const u of (window.DCP_CATALOG||[]).filter(u=>u.status==="ready"&&u.href)){
+    try{window.UNIT=undefined;await loadScript(u.href.replace(/\/?$/,"/")+"data.js");const D=window.UNIT;
+      if(D&&D.plans&&D.plans.length)UNITS.push({slug:(u.href.match(/units\/([^/]+)/)||[])[1],title:D.title,quote:D.quote,grade:String(D.grade||u.grade||""),plans:D.plans});
+    }catch(e){}
+  }
+}
+const qt=u=>u.quote===false?u.title:"“"+u.title+"”";
+function options(){
+  return `<option value="">My own lesson</option>`+UNITS.map((u,ui)=>`<optgroup label="${esc(qt(u))}">${u.plans.map((p,pi)=>`<option value="${ui}:${pi}">${esc(u.title)}: ${esc(p.t)}</option>`).join("")}</optgroup>`).join("");
+}
+function render(){
+  if(!UNITS.length){document.getElementById("days").innerHTML="<p>No units are ready yet.</p>";return}
+  const o=options();
+  document.getElementById("days").innerHTML=DAYN.map((d,i)=>`<div class="day"><h3>${d}</h3>
+    <label class="f">First half<select id="d${i}a" aria-label="${d}, first half">${o}</select></label>
+    <label class="f">Second half<select id="d${i}b" aria-label="${d}, second half">${o}</select></label></div>`).join("");
+  // Opened from a unit: fill that unit's sections in order, two per day.
+  const slug=new URLSearchParams(location.search).get("unit");
+  const ui=UNITS.findIndex(u=>u.slug===slug);
+  if(ui>=0){
+    UNITS[ui].plans.forEach((p,pi)=>{const day=Math.floor(pi/2),half=pi%2?"b":"a";if(day<5)document.getElementById(`d${day}${half}`).value=`${ui}:${pi}`});
+    document.getElementById("wkGrade").value=UNITS[ui].grade;
+  }
+}
+
+/* ---- merge one day's one or two sections into a single lesson plan day ---- */
+function dayPlan(i){
+  const picks=["a","b"].map(h=>document.getElementById(`d${i}${h}`).value).filter(Boolean).map(v=>{const [u,p]=v.split(":").map(Number);return {u:UNITS[u],p:UNITS[u].plans[p]}});
+  if(!picks.length)return null;
+  const sameUnit=picks.length===2&&picks[0].u===picks[1].u;
+  const label=sameUnit?`${qt(picks[0].u)}, ${picks[0].p.t} + ${picks[1].p.t}`:picks.map(x=>`${qt(x.u)}, ${x.p.t}`).join(" + ");
+  const f={};
+  for(const L of FIELDS){
+    const vals=picks.map(x=>x.p.f[L]||"");
+    if(picks.length===1)f[L]=vals[0];
+    else f[L]=picks.map((x,k)=>vals[k]?`${k?"Second":"First"} half (${x.p.t}):\n${vals[k]}`:"").filter(Boolean).join("\n\n");
+  }
+  const acc=[...new Set(picks.flatMap(x=>x.p.acc||[]))];
+  const other=[...new Set(picks.map(x=>x.p.other).filter(Boolean))].join(" ");
+  return {label,f,acc,other};
+}
+
+/* ---- the HCS weekly template, as a spreadsheet ---- */
+function weekSheet(ExcelJS,days,hdr){
+  const wb=new ExcelJS.Workbook(); const ws=wb.addWorksheet('6-12 LP Template',{pageSetup:{orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  ws.columns=[{width:26},{width:15},{width:15},{width:15},{width:15},{width:15},{width:4},{width:12},{width:12},{width:12},{width:12}];
+  const NAVY='FF1D3767', SOFT='FFE6ECF5', thin={style:'thin',color:{argb:'FFB8C4D6'}};
+  const box=c=>{c.border={top:thin,left:thin,bottom:thin,right:thin}};
+  let r=1;
+  const put=(row,col,v,o={})=>{const c=ws.getCell(row,col);c.value=v;c.alignment=Object.assign({wrapText:true,vertical:'top'},o.align||{});if(o.bold||o.color)c.font={bold:!!o.bold,color:o.color?{argb:o.color}:undefined};if(o.fill)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:o.fill}};return c};
+  const merge=(row,a,b)=>{if(b>a)ws.mergeCells(row,a,row,b)};
+  const nl=(t,ch)=>String(t||'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/ch)),0);
+  merge(r,1,11);put(r,1,'Huntsville City Schools Lesson Plan Template for 6-12',{bold:true,fill:NAVY,color:'FFFFFFFF',align:{horizontal:'center',vertical:'middle'}});ws.getRow(r).height=24;r++;
+  put(r,1,'Teacher:',{bold:true});merge(r,2,5);put(r,2,hdr.teacher||'');put(r,6,'Week of:',{bold:true});merge(r,7,11);put(r,7,hdr.week||'');r++;
+  put(r,1,'Subject:',{bold:true});put(r,2,hdr.subject||'English');put(r,3,'Grade:',{bold:true});merge(r,4,5);put(r,4,hdr.grade||'');put(r,6,'School:',{bold:true});merge(r,7,11);put(r,7,hdr.school||'');r+=2;
+  const LEFT=[FIELDS[0],FIELDS[1],FIELDS[2],null,FIELDS[3],FIELDS[4],FIELDS[5],FIELDS[6],FIELDS[7],FIELDS[8]];
+  DAYN.forEach((d,di)=>{
+    const p=days[di];
+    merge(r,1,11);put(r,1,d+(p?`  ·  DCP: ${p.label}`:''),{bold:true,fill:NAVY,color:'FFFFFFFF'});ws.getRow(r).height=Math.max(20,nl(d+(p?p.label:''),120)*15+4);r++;
+    merge(r,1,6);put(r,1,'Daily Instructional Focus',{bold:true,fill:SOFT});merge(r,7,11);put(r,7,'Scaffolding/Differentiated Instruction/Accommodations',{bold:true,fill:SOFT});r++;
+    LEFT.forEach((L,i)=>{
+      let h=1;
+      if(L){put(r,1,L,{bold:true});merge(r,2,6);const v=p?p.f[L]||'':'';put(r,2,v);h=Math.max(nl(L,24),nl(v,68))}
+      else{merge(r,1,6);put(r,1,'Strategic Teaching Activities',{bold:true,fill:SOFT})}
+      const on=p&&(p.acc.includes(i)||i===9);
+      put(r,7,on?'☑':'☐',{align:{horizontal:'center'}});merge(r,8,11);
+      const t=i===9?ACC[9]+(p?' '+p.other:''):ACC[i];put(r,8,t);
+      h=Math.max(h,nl(t,44));ws.getRow(r).height=Math.max(18,h*15+4);
+      for(let c=1;c<=11;c++)box(ws.getCell(r,c));r++;
+    });
+    put(r,1,'Notes',{bold:true});merge(r,2,11);const n=p?p.f['Notes']||'':'';put(r,2,n);ws.getRow(r).height=Math.max(18,nl(n,110)*15+4);for(let c=1;c<=11;c++)box(ws.getCell(r,c));r+=2;
+  });
+  return wb.xlsx.writeBuffer();
+}
+
+let xlLoad=null;
+const loadXL=()=>{if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(!xlLoad)xlLoad=loadScript("assets/exceljs.min.js").then(()=>window.ExcelJS,e=>{xlLoad=null;throw e});return xlLoad};
+const wkMsg=document.getElementById("wkMsg");
+document.getElementById("wkBtn").addEventListener("click",async()=>{
+  if(!UNITS.length)return;
+  const val=id=>document.getElementById(id).value.trim();
+  const hdr={teacher:val("wkTeacher"),week:val("wkWeek"),school:val("wkSchool"),grade:val("wkGrade"),subject:"English"};
+  wkMsg.textContent="Building…";
+  try{
+    const XL=await loadXL();
+    const buf=await weekSheet(XL,DAYN.map((_,i)=>dayPlan(i)),hdr);
+    const name="Lesson plans"+(hdr.week?" - week of "+hdr.week.replace(/[^0-9A-Za-z -]/g,"-"):"")+".xlsx";
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf]));a.download=name;document.body.appendChild(a);a.click();a.remove();
+    wkMsg.textContent="Downloaded. Open it in Google Sheets (File, then Import) or Excel.";
+  }catch(e){wkMsg.textContent="Couldn’t build the spreadsheet. Try again."}
+});
+loadUnits().then(render);
+})();
+</script>
+
+<footer class="sf">
+  <div class="ft">
+    <span class="esol"><img src="assets/esol.png" alt="ESOL Program, Huntsville City Schools"></span>
+    <p>Prototype. This site stores no grades or student information.</p>
+  </div>
+</footer>
+<script>document.getElementById("reqLink").href="https://github.com/jrh0090-glitch/dcp/issues/new?title=Request%3A%20&body=What%20would%20you%20like%3F%20(a%20new%20text%2C%20a%20change%20to%20a%20unit%2C%20or%20an%20idea)%0A%0ATitle%20and%20author%2C%20if%20it%27s%20a%20text%3A%0A%0AGrade%20or%20course%3A%0A%0AWhy%20it%20would%20help%3A%0A";</script>
+</body>
+</html>
